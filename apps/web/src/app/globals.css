@@ -1,250 +1,201 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* Jumbotron.css */
 
-@layer base {
-	:root {
-		--background: 0 0% 100%;
-		--foreground: 240 10% 3.9%;
-
-		--nav: 255, 255, 255;
-		--hackathon-primary: 206 86% 52%;
-
-		--muted: 240 4.8% 95.9%;
-		--muted-foreground: 240 3.8% 46.1%;
-
-		--popover: 0 0% 100%;
-		--popover-foreground: 240 10% 3.9%;
-
-		--card: 0 0% 100%;
-		--card-foreground: 240 10% 3.9%;
-
-		--border: 240 5.9% 90%;
-		--input: 240 5.9% 90%;
-
-		--primary: 240 5.9% 10%;
-		--primary-foreground: 0 0% 98%;
-
-		--secondary: 240 4.8% 95.9%;
-		--secondary-foreground: 240 5.9% 10%;
-
-		--accent: 240 4.8% 95.9%;
-		--accent-foreground: 240 5.9% 10%;
-
-		--destructive: 0 84.2% 60.2%;
-		--destructive-foreground: 0 0% 98%;
-
-		--ring: 240 5% 64.9%;
-
-		--radius: 0.5rem;
-
-		--gradient-color-1: #2c3e66;
-		--gradient-color-2: #3a6ea5;
-		--gradient-color-3: #5aaaf0;
-		--gradient-color-4: #d1f4f3;
-	}
-
-	.dark {
-		--background: 240 10% 3.9%;
-		--foreground: 0 0% 98%;
-
-		--nav: 0, 0, 0;
-
-		--muted: 240 3.7% 15.9%;
-		--muted-foreground: 240 5% 64.9%;
-
-		--popover: 240 10% 3.9%;
-		--popover-foreground: 0 0% 98%;
-
-		--card: 240 10% 3.9%;
-		--card-foreground: 0 0% 98%;
-
-		--border: 240 3.7% 15.9%;
-		--input: 240 3.7% 15.9%;
-
-		--primary: 0 0% 98%;
-		--primary-foreground: 240 5.9% 10%;
-
-		--secondary: 240 3.7% 15.9%;
-		--secondary-foreground: 0 0% 98%;
-
-		--accent: 240 3.7% 15.9%;
-		--accent-foreground: 0 0% 98%;
-
-		--destructive: 0 62.8% 30.6%;
-		--destructive-foreground: 0 85.7% 97.3%;
-
-		--ring: 240 3.7% 15.9%;
-	}
-}
-
-@layer base {
-	* {
-		@apply border-border;
-	}
-
-	body {
-		@apply bg-[#1A1C28] text-foreground;
-	}
-}
-
-.no-select {
-	user-drag: none;
-	-webkit-user-drag: none;
-	user-select: none;
-	-moz-user-select: none;
-	-webkit-user-select: none;
-	-ms-user-select: none;
-}
-
-.parallax-effect-img {
-	transform-style: preserve-3d;
-	transform: perspective(1000px);
-}
-
-.event-pass-img {
-	transform: translateZ(40px);
-}
-
-.pulsatingDot {
-	/* animation: pulseDot 1.25s cubic-bezier(0.455, 0.03, 0.515, 0.955) -.4s infinite; */
-	/* border-radius: 50%; */
-	/* box-sizing: border-box; */
-	transform-origin: center;
-}
-
-.pulsatingDot:before {
-	animation: pulseRing 1.25s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
-	/* background-color: var(--pulsating-dot, #00BEFF); */
-	background-color: hsl(var(--hackathon-primary));
-	border-radius: 45px;
-	content: "";
-	display: block;
-	height: 300%;
-	left: -100%;
+.jumbotron-bg-layer {
+	background-image: url("/img/static/images/wemart-hero.png");
+	background-size: cover;
+	background-repeat: no-repeat;
+	background-position: top center;
+  }
+  
+  .jumbotron-interior-layer {
+	background-image: url("/img/static/images/storelight.png");
+	background-size: cover;
+	background-repeat: no-repeat;
+	background-position: center center;
+  }
+  
+  .jumbotron-text-overlay {
+	padding: 2rem 1rem;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-start;
+  }
+  
+  .mentor-app {
+	filter: drop-shadow(0rem 0rem 0.7rem #A6CDC4);
+  }
+  .mentor-app:hover {
+	filter: drop-shadow(0rem 0rem 1rem #A6CDC4);
+  }
+  
+  .jumbo-group {
+	display: flex;
+	flex-wrap: wrap;
+	flex-direction: column;
+	align-items: flex-start;
+  }
+  
+  .jumbo-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	margin: 4rem 0rem 0rem 0rem;
+	gap: 1.3rem;
+  }
+  
+  .jumbo-title {
+	text-shadow: 0rem 0rem 3rem white;
+  }
+  
+  .jumbo-text {
+	font-family: var(--font-marcellus);
+  }
+  
+  .countdown-container {
+	background-color: #251E2B;
+	padding: 4rem 2rem;
+	width: 100%;
+  }
+  
+  .countdown {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	flex-wrap: wrap;
+	width: 100%;
 	position: relative;
-	top: -100%;
-	width: 300%;
-}
-
-/* === containers === */
-html {
-    scroll-behavior: smooth;
-    overflow-x: hidden;
-}
-body {
-    margin: 0;
-    overflow-x: hidden;
-}
-
-
-
-.App {
-    background-image: url("/img/static/images/landing-page-background-2.webp");
-    background-size: 100% auto;
-    background-repeat: repeat;
-    background-position: center;
-    overflow-x: hidden;
-    height: 100vh;
-    width: 100%;
-    margin: 0;
-    padding: 0;
-    background-attachment: fixed;
-	background-color: #1f1d31;
-	
-}
-
-.parent-container {    
-    /* width and height */
-    width: 100vw;
-    height: auto;
-    
-    /* flex */
-    display: flex;
-    flex-wrap: wrap;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-
-    /* spacing */
-    /* padding: top, right, bottom, left */
-    padding: 5rem 2.5rem 10rem 2.5rem
-}
-
-.child-container {
-    /* width and height */
-    width: 100%;
-    height: auto;
-
-    /* flex */
-    display: flex;
-    flex-wrap: wrap;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-
-    /* spacing */
-    /* margin: top, right, bottom, left */
-    margin: 1rem 0rem 0rem 0rem;
-}
-
-/* === fonts === */
-/* shoutout to anastasiia fr: 
-https://medium.com/@a.pirus/simplifying-multiple-fonts-styling-in-next-js-13-with-css-variables-cb57e9707693 */
-
-h1, h3 {
-    /* font-family:var(--font-inknut-antiqua); */
-    /* font-family: var(--font-junge); */
-    font-family: var(--font-cinzel-decorative);
-    
-}
-
-h2, p {
-    /* font-family: var(--font-julius-sans-one); */
-    font-family: var(--font-marcellus);
-}
-
-p {
-    font-family:var(--font-marcellus);
-}
-
-/* === media queries === */
-
-/* small */
-@media (min-width: 580px) {
-    /* .parent-container {
-        flex-direction: row; 
-    }
-    .child-container {
-        width:50%;
-        flex-direction: column;
-    } */
-}
-
-/* medium */
-@media (min-width: 768px) {
-    .parent-container {
-        flex-direction: row; /* changed here */
-    }
-    .child-container {
-        width:50%;
-        flex-direction: column;
-    }
-	.App {
-		background-repeat: no-repeat;
-		background-attachment: fixed;
+	margin-top: 8rem;
+	margin-bottom: 6rem;
+	gap: 3rem;
+  }
+  
+  .circle-container {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	margin: 0;
+  }
+  
+  .circle {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	border-radius: 50%;
+	box-shadow: 0px 25px 101.5px #D2AF71;
+	color: #755642;
+	font-family: var(--font-righteous);
+  }
+  
+  .label {
+	color: #CCBA97;
+	margin-top: 1rem;
+	font-size: 12px;
+	font-family: var(--font-darker-grotesque);
+  }
+  
+  /* Circle Sizes & Text Sizes */
+  .circle-container.large .circle {
+	width: 14rem;
+	height: 14rem;
+  }
+  
+  .circle-container.medium .circle {
+	width: 10rem;
+	height: 10rem;
+  }
+  
+  .circle-container.small .circle {
+	width: 7rem;
+	height: 7rem;
+  }
+  
+  .circle-container.smallest .circle {
+	width: 5rem;
+	height: 5rem;
+  }
+  
+  .circle-container.large p {
+	font-size: 45px;
+  }
+  
+  .circle-container.medium p {
+	font-size: 35px;
+  }
+  
+  .circle-container.small p {
+	font-size: 28px;
+  }
+  
+  .circle-container.smallest p {
+	font-size: 24px;
+  }
+  
+  /* Y-positioning using transform for vertical adjustment */
+  .circle-container.large {
+	transform: translateY(40px);
+  }
+  
+  .circle-container.medium {
+	transform: translateY(100px);
+  }
+  
+  .circle-container.small {
+	transform: translateY(20px);
+  }
+  
+  .circle-container.smallest {
+	transform: translateY(0px);
+  }
+  
+  /* Media Queries */
+  @media (max-width: 780px) {
+	.jumbotron-bg-layer {
+	  background-size: cover;
+	  background-position: top center;
 	}
-}
-
-/* large */
-@media (min-width: 1024px) {
-    .parent-container {
-        flex-direction: row; /* changed here */
-        /* padding: top, right, bottom, left */
-        padding: 10rem 2.5rem 12rem 2.5rem;
-    }
-    .child-container {
-        width:50%;
-        flex-direction: column;
-    }
-}
+  
+	.jumbotron-text-overlay {
+	  display: flex;
+	  flex-direction: column;
+	  justify-content: center;
+	  align-items: center;
+	}
+  
+	.jumbo-group {
+	  display: flex;
+	  flex-direction: column;
+	  align-items: center;
+	  justify-content: center;
+	  text-align: center;
+	  margin-top: 0;
+	}
+  
+	.jumbo-title {
+	  font-size: 2.5rem;
+	  text-align: center;
+	  line-height: 3rem;
+	  text-shadow: 0rem 0rem 5rem black,
+				   2px 2px 5px rgba(0, 0, 0, 0.7);
+	}
+  
+	.jumbo-text {
+	  font-size: 1.5rem;
+	  text-align: center;
+	  font-weight: 300;
+	  text-shadow: 0rem 0rem 5rem black,
+				   1px 1px 3px rgba(0, 0, 0, 0.5);
+	}
+  }
+  
+  @media (min-width: 1024px) {
+	.jumbotron-text-overlay {
+	  gap: 6rem;
+	}
+  }
+  
+  .circle p {
+	font-family: var(--font-junge);
+  }

@@ -1,198 +1,201 @@
 /* Jumbotron.css */
 
-.jumbotron {
-	background-color: #00072d;
-	background-size: cover;
-	background-repeat: no-repeat;
-	background-position: top center;
-	padding: 2rem 1rem;
-	display: flex;
-	flex-direction: column;
-	justify-content: flex-start;
-	min-height: 100vh;
+.jumbotron-bg-layer {
+  background-image: url("/img/static/images/wemart-hero.png");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: top center;
+}
+
+.jumbotron-interior-layer {
+  background-image: url("/img/static/images/storelight.png");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center center;
+}
+
+.jumbotron-text-overlay {
+  padding: 2rem 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
 }
 
 .mentor-app {
-	filter: drop-shadow(0rem 0rem 0.7rem #538fdd);
-	transition: filter 0.2s ease-in-out;
+  filter: drop-shadow(0rem 0rem 0.7rem #A6CDC4);
 }
 .mentor-app:hover {
-	filter: drop-shadow(0rem 0rem 1rem #efb5d5);
+  filter: drop-shadow(0rem 0rem 1rem #A6CDC4);
 }
 
 .jumbo-group {
-	display: flex;
-	flex-wrap: wrap;
-	flex-direction: column;
-	align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: flex-start;
 }
 
 .jumbo-buttons {
-	display: flex;
-	flex-wrap: wrap;
-	flex-direction: column;
-	align-items: center;
-	justify-content: center;
-	margin: 4rem 0rem 0rem 0rem;
-	gap: 1.3rem;
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 4rem 0rem 0rem 0rem;
+  gap: 1.3rem;
 }
 
 .jumbo-title {
-	font-family: var(--font-dela-gothic), sans-serif;
-	color: #fffdf7;
-	text-shadow: 0rem 0rem 2.5rem rgba(83, 143, 221, 0.85);
+  text-shadow: 0rem 0rem 3rem white;
 }
 
 .jumbo-text {
-	font-family: var(--font-zen-maru), sans-serif;
-	color: #c5d9eb;
+  font-family: var(--font-marcellus);
 }
 
 .countdown-container {
-	background-color: #00072d;
-	padding: 4rem 2rem;
-	width: 100%;
+  background-color: #251E2B;
+  padding: 4rem 2rem;
+  width: 100%;
 }
 
 .countdown {
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	flex-wrap: wrap;
-	width: 100%;
-	position: relative;
-	margin-top: 8rem;
-	margin-bottom: 6rem;
-	gap: 3rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  width: 100%;
+  position: relative;
+  margin-top: 8rem;
+  margin-bottom: 6rem;
+  gap: 3rem;
 }
 
 .circle-container {
-	position: relative;
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	margin: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
 }
 
 .circle {
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	border-radius: 50%;
-	background-color: #060f38;
-	border: 2px solid #538fdd;
-	box-shadow: 0px 15px 60px rgba(83, 143, 221, 0.45);
-	color: #fffdf7;
-	font-family: var(--font-dela-gothic), sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  box-shadow: 0px 25px 101.5px #D2AF71;
+  color: #755642;
+  font-family: var(--font-righteous);
 }
 
 .label {
-	color: #efb5d5;
-	margin-top: 1rem;
-	font-size: 13px;
-	font-weight: 700;
-	letter-spacing: 0.08em;
-	text-transform: uppercase;
-	font-family: var(--font-ibm-plex-mono), monospace;
+  color: #CCBA97;
+  margin-top: 1rem;
+  font-size: 12px;
+  font-family: var(--font-darker-grotesque);
 }
 
 /* Circle Sizes & Text Sizes */
 .circle-container.large .circle {
-	width: 14rem;
-	height: 14rem;
+  width: 14rem;
+  height: 14rem;
 }
 
 .circle-container.medium .circle {
-	width: 10rem;
-	height: 10rem;
+  width: 10rem;
+  height: 10rem;
 }
 
 .circle-container.small .circle {
-	width: 7rem;
-	height: 7rem;
+  width: 7rem;
+  height: 7rem;
 }
 
 .circle-container.smallest .circle {
-	width: 5rem;
-	height: 5rem;
+  width: 5rem;
+  height: 5rem;
 }
 
 .circle-container.large p {
-	font-size: 45px;
+  font-size: 45px;
 }
 
 .circle-container.medium p {
-	font-size: 35px;
+  font-size: 35px;
 }
 
 .circle-container.small p {
-	font-size: 28px;
+  font-size: 28px;
 }
 
 .circle-container.smallest p {
-	font-size: 24px;
+  font-size: 24px;
 }
 
 /* Y-positioning using transform for vertical adjustment */
 .circle-container.large {
-	transform: translateY(40px);
+  transform: translateY(40px);
 }
 
 .circle-container.medium {
-	transform: translateY(100px);
+  transform: translateY(100px);
 }
 
 .circle-container.small {
-	transform: translateY(20px);
+  transform: translateY(20px);
 }
 
 .circle-container.smallest {
-	transform: translateY(0px);
+  transform: translateY(0px);
 }
 
 /* Media Queries */
 @media (max-width: 780px) {
-	.jumbotron {
-		display: flex;
-		flex-direction: column;
-		justify-content: center;
-		align-items: center;
-		min-height: 100vh;
-		background-size: cover;
-		background-position: top center;
-	}
+  .jumbotron-bg-layer {
+    background-size: cover;
+    background-position: top center;
+  }
 
-	.jumbo-group {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		justify-content: center;
-		text-align: center;
-		margin-top: 0;
-	}
+  .jumbotron-text-overlay {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
 
-	.jumbo-title {
-		font-size: 2.5rem;
-		text-align: center;
-		line-height: 3rem;
-		text-shadow: 0rem 0rem 3rem #00072d, 2px 2px 6px rgba(0, 7, 45, 0.85);
-	}
+  .jumbo-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin-top: 0;
+  }
 
-	.jumbo-text {
-		font-size: 1.5rem;
-		text-align: center;
-		font-weight: 500;
-		text-shadow: 0rem 0rem 3rem #00072d, 1px 1px 4px rgba(0, 7, 45, 0.75);
-	}
+  .jumbo-title {
+    font-size: 2.5rem;
+    text-align: center;
+    line-height: 3rem;
+    text-shadow: 0rem 0rem 5rem black,
+                 2px 2px 5px rgba(0, 0, 0, 0.7);
+  }
+
+  .jumbo-text {
+    font-size: 1.5rem;
+    text-align: center;
+    font-weight: 300;
+    text-shadow: 0rem 0rem 5rem black,
+                 1px 1px 3px rgba(0, 0, 0, 0.5);
+  }
 }
 
 @media (min-width: 1024px) {
-	.jumbotron {
-		gap: 6rem;
-	}
+  .jumbotron-text-overlay {
+    gap: 6rem;
+  }
 }
 
 .circle p {
-	font-family: var(--font-dela-gothic), sans-serif;
-	color: #e4dfaa;
+  font-family: var(--font-junge);
 }

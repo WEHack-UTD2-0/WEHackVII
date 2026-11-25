@@ -18,7 +18,7 @@ const MOBILE_NAV_LINKS = [
     { name: "MLH Conduct", href: "http://hackp.ac/coc", external: true },
     {
         name: "Hackerpack",
-        href: "https://ultra-spell-68d.notion.site/WEHack-2026-Hacker-Guide-3150c60731128055a92cf2e6e1190852",
+        href: "https://app.notion.com/p/WEHack-2027-Hacker-Guide-4220c607311280c08f47c950299935ef?source=copy_link",
         external: true,
     },
 ];

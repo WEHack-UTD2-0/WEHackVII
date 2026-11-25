@@ -1,7 +1,7 @@
 /* Jumbotron.css */
 
 .jumbotron-bg-layer {
-  background-image: url("/img/static/images/wemart-hero.png");
+  background-image: url("/img/static/images/jumbotron.png");
   background-size: cover;
   background-repeat: no-repeat;
   background-position: top center;

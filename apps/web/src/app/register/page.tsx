@@ -44,11 +44,13 @@ export default async function Page() {
 									className="mr-5 flex items-center gap-x-2"
 								>
 									<Image
-										src={"/img/static/images/white wehack logo.png"}
-										alt={c.hackathonName + " Logo"}
-										width={60}
-										height={60}
-										className="drop-shadow-[0_0_10px_rgba(197,217,235,0.65)]"
+										src={
+											"/img/static/images/WEMart%2027'%20logo.png"
+										}
+										alt={c.hackathonName + " 2027 Logo"}
+										width={76}
+										height={76}
+										className="object-contain drop-shadow-[0_0_10px_rgba(197,217,235,0.65)]"
 									/>
 								</Link>
 							</div>
@@ -60,7 +62,8 @@ export default async function Page() {
 						<h1
 							className="font-dela-gothic text-5xl tracking-wide text-[#C5D9EB] sm:text-7xl md:text-8xl"
 							style={{
-								fontFamily: "var(--font-dela-gothic), 'Dela Gothic One', sans-serif",
+								fontFamily:
+									"var(--font-dela-gothic), 'Dela Gothic One', sans-serif",
 								textShadow: "4px 4px 0px #538FDD",
 							}}
 						>
@@ -70,34 +73,40 @@ export default async function Page() {
 						<p
 							className="mt-6 font-zen-maru text-xl font-bold text-[#EDD0E0] md:text-2xl"
 							style={{
-								fontFamily: "var(--font-zen-maru), 'Zen Maru Gothic', sans-serif",
+								fontFamily:
+									"var(--font-zen-maru), 'Zen Maru Gothic', sans-serif",
 							}}
 						>
 							<span className="text-[#E4DFAA]">
 								Welcome Hacker!
 							</span>{" "}
 							Please fill out the form below to complete your
-							registration for {c.hackathonName}.
+							registration for {c.hackathonName} 2027 (April
+							17–18, 2027).
 						</p>
 
 						<div className="mt-6 rounded-xl border-2 border-[#538FDD] bg-[#060F38] p-5 shadow-[4px_4px_0px_#538FDD]">
 							<p
 								className="font-ibm-plex-mono text-base font-semibold text-[#C5D9EB] md:text-lg"
 								style={{
-									fontFamily: "var(--font-ibm-plex-mono), 'IBM Plex Mono', monospace",
+									fontFamily:
+										"var(--font-ibm-plex-mono), 'IBM Plex Mono', monospace",
 								}}
 							>
 								Please complete your registration form in one
 								sitting to not lose your progress! You must
 								click{" "}
-								<span className="text-[#EFB5D5]">"Submit"</span>{" "}
+								<span className="text-[#EFB5D5]">
+									&quot;Submit&quot;
+								</span>{" "}
 								at the end for your registration to be
 								officially submitted.
 							</p>
 							<h3
 								className="mt-3 font-zen-maru text-base font-bold tracking-wide text-[#E4DFAA]"
 								style={{
-									fontFamily: "var(--font-zen-maru), 'Zen Maru Gothic', sans-serif",
+									fontFamily:
+										"var(--font-zen-maru), 'Zen Maru Gothic', sans-serif",
 								}}
 							>
 								Once your form is submitted, you will{" "}
@@ -110,14 +119,18 @@ export default async function Page() {
 							<p
 								className="mt-3 font-ibm-plex-mono text-sm text-[#EDD0E0] md:text-base"
 								style={{
-									fontFamily: "var(--font-ibm-plex-mono), 'IBM Plex Mono', monospace",
+									fontFamily:
+										"var(--font-ibm-plex-mono), 'IBM Plex Mono', monospace",
 								}}
 							>
 								Psttt... Running into an issue? Please let us
 								know by emailing{" "}
-								<b className="text-[#E4DFAA]">
-									wehackutd@gmail.com
-								</b>
+								<a
+									href={`mailto:${c.issueEmail}`}
+									className="font-bold text-[#E4DFAA] underline decoration-[#EFB5D5] underline-offset-4 hover:text-[#EFB5D5]"
+								>
+									{c.issueEmail}
+								</a>
 							</p>
 						</div>
 
@@ -139,7 +152,8 @@ export default async function Page() {
 			<h2
 				className="font-zen-maru text-4xl font-extrabold text-[#EFB5D5]"
 				style={{
-					fontFamily: "var(--font-zen-maru), 'Zen Maru Gothic', sans-serif",
+					fontFamily:
+						"var(--font-zen-maru), 'Zen Maru Gothic', sans-serif",
 				}}
 			>
 				{c.hackathonName}
@@ -147,7 +161,8 @@ export default async function Page() {
 			<h1
 				className="mb-10 pb-5 font-dela-gothic text-5xl tracking-wide text-[#C5D9EB] md:text-7xl"
 				style={{
-					fontFamily: "var(--font-dela-gothic), 'Dela Gothic One', sans-serif",
+					fontFamily:
+						"var(--font-dela-gothic), 'Dela Gothic One', sans-serif",
 					textShadow: "4px 4px 0px #538FDD",
 				}}
 			>

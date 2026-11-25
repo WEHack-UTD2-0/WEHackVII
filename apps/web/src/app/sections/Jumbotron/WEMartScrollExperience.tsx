@@ -34,6 +34,9 @@ export default function WEMartScrollExperience({
   const contentWrapperRef = useRef<HTMLDivElement>(null);
   const exitRunwayRef = useRef<HTMLElement>(null);
 
+  // Persistent fixed stage (lifts smoothly upward once exit runway finishes so footer stays below)
+  const stageRef = useRef<HTMLDivElement>(null);
+
   // Fixed background layers
   const exteriorRef = useRef<HTMLDivElement>(null);
   const exteriorNightOverlayRef = useRef<HTMLDivElement>(null);
@@ -96,6 +99,13 @@ export default function WEMartScrollExperience({
       const exitRect = exitRunwayRef.current.getBoundingClientRect();
       const exitScrollable = Math.max(1, exitRect.height - vh);
       const pExit = clamp01(-exitRect.top / exitScrollable);
+
+      // Distance scrolled past the end of the exit runway into the footer:
+      // Lifts the fixed stage upward in 1:1 lockstep so the footer sits cleanly below the Jumbotron
+      const footerScrollPx = Math.max(0, vh - exitRect.bottom);
+      if (stageRef.current) {
+        stageRef.current.style.transform = `translate3d(0, -${footerScrollPx}px, 0)`;
+      }
 
       // --- DEFAULT STATE VALUES ---
       let exteriorOpacity = 0;
@@ -397,8 +407,9 @@ export default function WEMartScrollExperience({
         href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=IBM+Plex+Mono:wght@400;500;600;700&family=Zen+Maru+Gothic:wght@500;700&display=swap"
       />
 
-      {/* PERSISTENT FIXED VIEWPORT STAGE (z-index: 0) */}
+      {/* PERSISTENT FIXED VIEWPORT STAGE (z-index: 0, lifts upward when footer scrolls in) */}
       <div
+        ref={stageRef}
         aria-hidden="true"
         style={{
           position: "fixed",
@@ -407,6 +418,7 @@ export default function WEMartScrollExperience({
           overflow: "hidden",
           pointerEvents: "none",
           backgroundColor: "#00072D",
+          willChange: "transform",
         }}
       >
         {/* 1A. Bright Store Interior (storelight.png) */}
@@ -889,8 +901,8 @@ export default function WEMartScrollExperience({
           style={{ height: "440vh", width: "100%", pointerEvents: "none" }}
         />
 
-        {/* 7. CLOSING FOOTER IN NORMAL FLOW BELOW THE ZOOM-OUT (Does not cover Jumbotron) */}
-        <footer className="relative z-20 w-full border-t-2 border-[#538FDD]/70 bg-[#00072D]/95 px-4 py-8 text-[#C5D9EB] backdrop-blur-md sm:px-6 sm:py-10">
+        {/* 7. CLOSING FOOTER IN NORMAL FLOW BELOW THE ZOOM-OUT (Stays completely below the Jumbotron) */}
+        <footer className="relative z-20 w-full border-t-2 border-[#538FDD]/70 bg-[#00072D] px-4 py-8 text-[#C5D9EB] sm:px-6 sm:py-10">
           <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 md:flex-row">
             {/* Left: Centered WEMart 27' Logo (2x Bigger) Above Made with <3 by WEHack */}
             <div className="flex flex-col items-center justify-center gap-2 text-center">

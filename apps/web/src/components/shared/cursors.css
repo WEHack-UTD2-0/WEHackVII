@@ -1,0 +1,43 @@
+/* ============================================================
+   Site cursors (used by CursorZones.tsx)
+   Images live in public/img/static/images/cursor/
+   The two numbers after each image are the hotspot: the exact
+   pixel that clicks (arrow = its tip, scanner = its scan window).
+   ============================================================ */
+
+/* ---------- pink bunny arrow (default) ---------- */
+html,
+body {
+  cursor: url('/img/static/images/cursor/cursor-pink.png') 1 1, auto;
+  cursor: -webkit-image-set(
+      url('/img/static/images/cursor/cursor-pink.png') 1x,
+      url('/img/static/images/cursor/cursor-pink@2x.png') 2x
+    ) 1 1, auto;
+}
+
+/* links and buttons normally switch to the hand; keep the bunny arrow */
+html:not([data-cursor='scanner']) :is(a, button, [role='button'], label, select, summary, .cursor-pointer, .tm-card, .tcs-mascot) {
+  cursor: url('/img/static/images/cursor/cursor-pink.png') 1 1, pointer !important;
+  cursor: -webkit-image-set(
+      url('/img/static/images/cursor/cursor-pink.png') 1x,
+      url('/img/static/images/cursor/cursor-pink@2x.png') 2x
+    ) 1 1, pointer !important;
+}
+
+/* ---------- checkout scanner (from "Meet the staff!" on) ---------- */
+html[data-cursor='scanner'],
+html[data-cursor='scanner'] body,
+html[data-cursor='scanner'] :is(a, button, [role='button'], label, select, summary, .cursor-pointer, .tm-card, .tcs-mascot) {
+  cursor: url('/img/static/images/cursor/cursor-scanner.png') 28 20, pointer !important;
+  cursor: -webkit-image-set(
+      url('/img/static/images/cursor/cursor-scanner.png') 1x,
+      url('/img/static/images/cursor/cursor-scanner@2x.png') 2x
+    ) 28 20, pointer !important;
+}
+
+/* ---------- typing fields keep the normal text cursor ---------- */
+input:not([type='button']):not([type='submit']):not([type='checkbox']):not([type='radio']):not([type='range']),
+textarea,
+[contenteditable='true'] {
+  cursor: text !important;
+}

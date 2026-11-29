@@ -12,6 +12,7 @@ import Gallery from "@/components/Gallery/Gallery";
 import Stats from "@/components/Stats/Stats";
 import Donations from "./sections/Donations/Donations";
 import TeamComingSoon from "./sections/Team/TeamComingSoon";
+import CursorZones from "@/components/shared/CursorZones";
 //import Team from "./sections/Team/Team";
 // import Schedule from "./sections/Schedule/Schedule";
 // import Livestream from "./sections/Livestream/Livestream";
@@ -22,6 +23,7 @@ export default function Home() {
     // this is where all our components will go
     <div className="App transform-gpu">
       <Navbar />
+      <CursorZones />
 	    <MLHBadge />
       <Jumbotron/>
       {/* <Livestream/> */}

@@ -1,4 +1,8 @@
-import { Dela_Gothic_One, IBM_Plex_Mono, Zen_Maru_Gothic } from "next/font/google";
+import {
+  Dela_Gothic_One,
+  IBM_Plex_Mono,
+  Zen_Maru_Gothic,
+} from "next/font/google";
 import localFont from "next/font/local";
 
 // WEmart brand kit typefaces:
@@ -31,4 +35,5 @@ export const gangOfThree = localFont({
   src: "./GangOfThree.ttf",
   variable: "--font-gang-of-three",
   display: "swap",
+  adjustFontFallback: false,
 });

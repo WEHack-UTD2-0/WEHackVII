@@ -2,45 +2,23 @@ import Link from "next/link";
 import Image from "next/image";
 
 export default function MLHBadge() {
-	return (
-		<>
-			<div className="absolute z-50 hidden h-0 w-full dark:block">
-				<Link
-					id="mlh-trust-badge"
-					className="absolute right-5 top-0 z-50 w-[10%] min-w-[60px] max-w-[80px]"
-					// style="display:block;max-width:100px;min-width:60px;position:fixed;right:50px;top:0;width:10%;z-index:10000"
-					href="https://mlh.io/seasons/2026/events"
-					target="_blank"
-				>
-					<Image
-						src="https://s3.amazonaws.com/logged-assets/trust-badge/2026/mlh-trust-badge-2026-white.svg"
-						alt="Major League Hacking 2026 Hackathon Season"
-						width={0}
-						height={0}
-						className="aspect-auto h-auto w-full"
-						style={{ width: "100%" }}
-					/>
-				</Link>
-			</div>
-			<div className="absolute z-50 block h-0 w-full dark:hidden">
-				<Link
-					id="mlh-trust-badge"
-					className="absolute right-5 top-0 z-50 w-[10%] min-w-[60px] max-w-[80px]"
-					// style="display:block;max-width:100px;min-width:60px;position:fixed;right:50px;top:0;width:10%;z-index:10000"
-					// href="https://mlh.io/na?utm_source=na-hackathon&utm_medium=TrustBadge&utm_campaign=2026-season&utm_content=white"
-					href="https://mlh.io/seasons/2026/events"
-					target="_blank"
-				>
-					<Image
-						src="https://s3.amazonaws.com/logged-assets/trust-badge/2026/mlh-trust-badge-2026-white.svg"
-						alt="Major League Hacking 2026 Hackathon Season"
-						width={0}
-						height={0}
-						className="aspect-auto h-auto w-full"
-						style={{ width: "100%" }}
-					/>
-				</Link>
-			</div>
-		</>
-	);
+  return (
+    <Link
+      id="mlh-trust-badge"
+      className="fixed right-[50px] top-0 z-[10000] block w-[10%] min-w-[60px] max-w-[100px]"
+      href="https://www.mlh.com/na?utm_source=na-hackathon&utm_medium=TrustBadge&utm_campaign=2027-season&utm_content=blue"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <Image
+        src="https://logged-assets.s3.amazonaws.com/trust-badge/2027/mlh-trust-badge-2027-blue.svg"
+        alt="Major League Hacking 2027 Hackathon Season"
+        width={100}
+        height={175}
+        unoptimized
+        className="h-auto w-full"
+        style={{ width: "100%" }}
+      />
+    </Link>
+  );
 }

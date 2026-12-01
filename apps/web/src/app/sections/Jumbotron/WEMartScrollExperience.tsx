@@ -56,9 +56,14 @@ export default function WEMartScrollExperience({
   const contentWrapperRef = useRef<HTMLDivElement>(null);
   const exitRunwayRef = useRef<HTMLElement>(null);
 
-  const [countdown, setCountdown] = useState(() =>
-    getCountdownDigits(Date.now()),
-  );
+  // Static initial state prevents SSR vs. client Date.now() hydration mismatch
+  const [countdown, setCountdown] = useState({
+    days: 0,
+    h1: 0,
+    h2: 0,
+    m1: 0,
+    m2: 0,
+  });
 
   // Track natural aspect ratios of wemart-hero.png and Countdown-Updated.png so cover/overlay math is 100% pixel-exact
   const heroAspectRef = useRef<number>(DEFAULT_HERO_ASPECT);
@@ -98,8 +103,9 @@ export default function WEMartScrollExperience({
   const whiteFlashRef = useRef<HTMLDivElement>(null);
   const thankYouRef = useRef<HTMLDivElement>(null);
 
-  // Live countdown ticker
+  // Live countdown ticker (populated client-side after hydration)
   useEffect(() => {
+    setCountdown(getCountdownDigits(Date.now()));
     const interval = window.setInterval(() => {
       setCountdown(getCountdownDigits(Date.now()));
     }, 1000);

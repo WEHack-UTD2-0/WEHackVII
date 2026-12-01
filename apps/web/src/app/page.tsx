@@ -4,8 +4,9 @@ import WEMartScrollExperience from "./sections/Jumbotron/WEMartScrollExperience"
 import Sponsor from "./sections/Sponsor/Sponsor";
 import MLHBadge from "@/components/landing/MLHBadge";
 // import Footer from "./sections/Footer/Footer";
-import FAQ from "./sections/FAQ/FAQ";
-import Testimonials from "@/app/sections/Testimonials/Testimonials";
+// import FAQ from "./sections/FAQ/FAQ";
+import StandAndList from "@/components/wemart/StandAndList";
+// import Testimonials from "@/app/sections/Testimonials/Testimonials";
 // import Countdown from "./sections/Countdown/Countdown";
 // import FilmStrip from "@/components/FilmStrip/FilmStrip";
 // import Stats from "@/components/Stats/Stats";
@@ -32,11 +33,10 @@ export default function Home() {
         <Freezer />
         {/* <FilmStrip/> */}
         {/* <Stats /> */}
-        <Testimonials />
         <Sponsor />
         {/* <Donations /> */}
         <Livestream />
-        <FAQ />
+        <StandAndList />
         <TeamComingSoon />
         {/* <Team/> */}
         {/* <Footer /> */}

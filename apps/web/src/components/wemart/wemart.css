@@ -1,0 +1,315 @@
+/* WEmart — "The Trip to WEmart" (WEHack 2027). Global styles for the landing page. */
+
+/* The site-wide globals.css sets overflow-x:hidden on html/body, which turns them into
+   scroll containers and breaks position:sticky (hero, teams, exit). Use clip instead,
+   and swap the page background, only while the WEmart page is mounted. */
+   html:has(.wemart),
+   body:has(.wemart) {
+       overflow-x: clip;
+       background: #f2ead0;
+   }
+   
+   .wemart {
+       position: relative;
+       line-height: normal; /* Tailwind preflight sets 1.5; the design uses the browser default */
+       background: #f2ead0;
+       color: #4a3a30;
+       font-family: "Zen Maru Gothic", system-ui, sans-serif;
+       -webkit-font-smoothing: antialiased;
+   }
+   .wemart *,
+   .wemart *::before,
+   .wemart *::after {
+       box-sizing: border-box;
+   }
+   .wemart a {
+       color: #76aecc;
+       text-decoration: none;
+   }
+   .wemart a:hover {
+       color: #7ba3d6 !important;
+   }
+   .wemart h1,
+   .wemart h2,
+   .wemart h3 {
+       font-family: "Yusei Magic", sans-serif;
+   }
+   /* globals.css sets p and h2 to Marcellus site-wide; paragraphs here use the body font */
+   .wemart p {
+       font-family: inherit;
+   }
+   /* Anchor jumps land below the fixed nav */
+   .wemart section[id] {
+       scroll-margin-top: 80px;
+   }
+   
+   @keyframes wm-pop {
+       0% { transform: translateY(-30px) scale(.4); opacity: 0 }
+       60% { transform: translateY(4px) scale(1.1); opacity: 1 }
+       100% { transform: translateY(0) scale(1) }
+   }
+   @keyframes wm-in {
+       from { opacity: 0; transform: translateY(16px) scale(.97) }
+       to { opacity: 1; transform: none }
+   }
+   
+   /* Hero lettering: the Japanese-style display face and dark navy from the hero mockup. */
+   .wemart {
+       --wm-hero-font: "Yusei Magic", sans-serif;
+   }
+   .wemart .wm-hero-title {
+       margin: 0;
+       font-family: var(--wm-hero-font);
+       font-weight: 400;
+       font-size: clamp(34px, 6.6vw, 140px);
+       line-height: 1;
+       letter-spacing: .04em;
+       text-transform: uppercase;
+       color: #00072d;
+       text-shadow: 0 0 2px #fff, 0 0 10px rgba(255, 255, 255, .95), 0 0 26px rgba(255, 255, 255, .7);
+       text-wrap: balance;
+   }
+   .wemart .wm-hero-date {
+       margin-top: clamp(14px, 3.4vw, 64px);
+       font-family: var(--wm-hero-font);
+       font-size: clamp(18px, 2.2vw, 44px);
+       letter-spacing: .03em;
+       text-transform: uppercase;
+       color: #4a86d4;
+       text-shadow: -2px -2px 0 #fff, 2px -2px 0 #fff, -2px 2px 0 #fff, 2px 2px 0 #fff, 0 3px 0 #fff;
+   }
+   
+   /* Photo placeholder (replaces the prototype's <image-slot>) */
+   .wm-photo {
+       position: relative;
+       width: 100%;
+       height: 100%;
+       overflow: hidden;
+       display: flex;
+       align-items: flex-end;
+       background: rgba(255, 255, 255, .45);
+       background-image: repeating-linear-gradient(45deg, rgba(0, 0, 0, .05) 0 6px, transparent 6px 12px);
+   }
+   .wm-photo img {
+       position: absolute;
+       inset: 0;
+       width: 100%;
+       height: 100%;
+       object-fit: cover;
+   }
+   /* Flat, empty panel for art to drop into (issue viewer) */
+   .wm-photo.plain {
+       background: transparent;
+       background-image: none;
+   }
+   /* Issue viewer art (posters, flyers) is shown whole, not cropped */
+   .wm-photo.plain img {
+       object-fit: contain;
+   }
+   .wm-photo span {
+       font: 500 8px "IBM Plex Mono", monospace;
+       padding: 4px;
+       color: #4a3a30;
+       background: rgba(255, 255, 255, .8);
+   }
+   
+   /* Sponsor capsule-machine knob */
+   .wm-knob:hover {
+       background: #f2ead0 !important;
+   }
+   
+   /* Magazine stand: one button over each magazine in the illustration */
+   .mag-spot {
+       position: absolute;
+       padding: 0;
+       border: 0;
+       background: none;
+       cursor: pointer;
+       border-radius: 2px;
+   }
+   /* The magazine itself (a cover image, or a cut-out of the flat illustration) */
+   .mag-lift {
+       position: absolute;
+       inset: 0;
+       display: block;
+       background-repeat: no-repeat;
+       transform-origin: 50% 100%;
+       transition: transform .28s cubic-bezier(.3, .7, .4, 1.2), filter .28s ease;
+   }
+   .mag-spot:hover .mag-lift,
+   .mag-spot:focus-visible .mag-lift {
+       transform: translateY(-9%) rotate(var(--tilt)) scale(1.04);
+       filter: drop-shadow(6px 10px 6px rgba(59, 53, 82, .35));
+   }
+   /* Flat art only: shade the spot the cut-out leaves, so it reads as an empty pocket */
+   .mag-spot.flat::before {
+       content: "";
+       position: absolute;
+       inset: 2%;
+       border-radius: 3px;
+       background: rgba(74, 58, 48, .28);
+       opacity: 0;
+       transition: opacity .28s ease;
+   }
+   .mag-spot.flat:hover::before,
+   .mag-spot.flat:focus-visible::before {
+       opacity: 1;
+   }
+   .mag-spot:focus-visible {
+       outline: 3px dashed #7ba3d6;
+       outline-offset: 4px;
+   }
+   @media (prefers-reduced-motion: reduce) {
+       /* No movement: mark the magazine with an outline instead */
+       .mag-spot:hover .mag-lift,
+       .mag-spot:focus-visible .mag-lift {
+           transform: none;
+           filter: none;
+       }
+       .mag-spot.flat::before {
+           display: none;
+       }
+       .mag-spot:hover {
+           outline: 3px solid #7ba3d6;
+           outline-offset: 2px;
+       }
+   }
+   
+   /* Magazine book leaves */
+   .mag-leaf {
+       position: absolute;
+       left: 50%;
+       top: 0;
+       width: 50%;
+       height: 100%;
+       transform-origin: left center;
+       transition: transform .9s cubic-bezier(.6, .1, .25, 1);
+       transform-style: preserve-3d;
+   }
+   .mag-face {
+       position: absolute;
+       inset: 0;
+       backface-visibility: hidden;
+       -webkit-backface-visibility: hidden;
+       border: 1.8px solid #4a3a30;
+       display: flex;
+       flex-direction: column;
+       overflow: hidden;
+   }
+   .mag-face.back {
+       transform: rotateY(180deg);
+   }
+   /* Editor's letter: scrolls inside the page when the book is small (phones) */
+   .mag-face.letter {
+       overflow-y: auto;
+       overscroll-behavior: contain;
+       scrollbar-width: thin;
+   }
+   
+   /* Issue viewer buttons: pink wire pills, doubled like the stand's wire pockets */
+   .wm-wire {
+       font: 800 15px "Nunito", "Zen Maru Gothic", sans-serif;
+       color: #645c5f;
+       background: #fffafc;
+       border: 2.5px solid #efb5d5;
+       border-radius: 999px;
+       padding: 9px 20px;
+       box-shadow: inset 0 0 0 2.5px #fff, inset 0 0 0 4.5px #efb5d5, 3px 4px 0 rgba(113, 102, 98, .25);
+       cursor: pointer;
+       transition: transform .15s ease, background .15s ease;
+   }
+   .wm-wire:hover:not(:disabled) {
+       background: #fde9f3;
+       transform: translateY(-2px);
+   }
+   .wm-wire:focus-visible {
+       outline: 3px dashed #7ba3d6;
+       outline-offset: 3px;
+   }
+   .wm-wire:disabled {
+       opacity: .45;
+   }
+   
+   /* Scanner cursor (mouse/trackpad only). Hotspot is the front of the scan window. */
+   @media (pointer: fine) {
+       .wemart,
+       .wm-viewer {
+           cursor: url("/img/wemart/cursor.png") 37 24, auto;
+       }
+       .wemart :is(a, button, [role="button"], label, summary),
+       .wm-viewer button {
+           cursor: url("/img/wemart/cursor.png") 37 24, pointer !important;
+       }
+       .wemart button:disabled,
+       .wm-viewer button:disabled {
+           cursor: url("/img/wemart/cursor.png") 37 24, not-allowed !important;
+       }
+   }
+   
+   @media (prefers-reduced-motion: reduce) {
+       .wemart *,
+       .wemart *::before,
+       .wemart *::after,
+       .wm-viewer,
+       .wm-viewer *,
+       .wm-viewer *::before,
+       .wm-viewer *::after {
+           transition-duration: .01ms !important;
+           animation-duration: .01ms !important;
+       }
+   }
+   
+   /* Magazine stand + shopping list embedded in the main landing page (StandAndList.tsx).
+      Same base styles as .wemart, without taking over the page background. */
+   .wemart-embed {
+       position: relative;
+       line-height: normal;
+       color: #4a3a30;
+       font-family: "Zen Maru Gothic", system-ui, sans-serif;
+       -webkit-font-smoothing: antialiased;
+   }
+   .wemart-embed *,
+   .wemart-embed *::before,
+   .wemart-embed *::after {
+       box-sizing: border-box;
+   }
+   .wemart-embed h2 {
+       font-family: "Yusei Magic", sans-serif;
+   }
+   .wemart-embed p {
+       font-family: inherit;
+   }
+   .wemart-embed section[id] {
+       scroll-margin-top: 80px;
+   }
+   
+   /* Magazines: intro text on the left, vertically centred on a full-height stand on the right.
+      Stacks (text above stand) on narrow screens. */
+   .mag-layout {
+       display: flex;
+       flex-direction: row;
+       align-items: center;
+       justify-content: center;
+       gap: clamp(24px, 5vw, 80px);
+   }
+   .mag-layout .mag-intro {
+       align-items: flex-start;
+       text-align: left;
+       max-width: 700px;
+   }
+   .mag-layout .mag-stand {
+       flex: none;
+       width: min(48vw, calc((100vh - 110px) * 1000 / 1500), 760px);
+   }
+   @media (max-width: 800px) {
+       .mag-layout {
+           flex-direction: column;
+       }
+       .mag-layout .mag-intro {
+           align-items: center;
+           text-align: center;
+       }
+       .mag-layout .mag-stand {
+           width: min(92vw, 520px);
+       }
+   }

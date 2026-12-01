@@ -1062,7 +1062,7 @@ export default function WEMartScrollExperience({
               className="my-2 text-5xl tracking-wider sm:text-7xl md:text-8xl lg:text-9xl"
               style={{
                 fontFamily: "'Gang of Three', fantasy, cursive",
-                color: "#00072D",
+                color: "#0A2259",
                 textShadow: `
                   -2px -2px 0 #FFFFFF,
                   2px -2px 0 #FFFFFF,

@@ -1,6 +1,6 @@
 import Navbar from "@/components/shared/Navbar";
 import WEMartScrollExperience from "./sections/Jumbotron/WEMartScrollExperience";
-import About from "./sections/About/About";
+// import About from "./sections/About/About";
 import Sponsor from "./sections/Sponsor/Sponsor";
 import MLHBadge from "@/components/landing/MLHBadge";
 // import Footer from "./sections/Footer/Footer";
@@ -29,7 +29,7 @@ export default function Home() {
         {/* <Schedule/> */}
         {/* <Menu /> */}
         {/* <Countdown/> */}
-        <About />
+        {/* <About /> */}
         {/* <FilmStrip/> */}
         <Gallery />
         <Stats />

@@ -1,5 +1,3 @@
-/* --- General and Large Screen Styles (Existing Code) --- */
-
 /* General container background */
 .Sponsor-container {
     background-size: cover;
@@ -16,9 +14,14 @@
 }
 
 .Sponsor-title {
-    font-family: 'Garamond', 'Times New Roman', serif; 
-    color: #E0E0E0;
-    text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+    font-family: var(--font-dela-gothic), sans-serif;
+    color: #538FDD;
+    text-shadow:
+        -2px -2px 0 #FFFDF7,
+         2px -2px 0 #FFFDF7,
+        -2px  2px 0 #FFFDF7,
+         2px  2px 0 #FFFDF7,
+         4px  4px 0 #EFB5D5;
 }
 
 /* ** Element Sizing & Styles ** */
@@ -39,16 +42,7 @@
     display: block;
 }
 
-/* Specific sizing for the vases */
-/* .Vase-item.vase-style-2 { max-width: 250px; max-height: 200px; margin-left: 60px; }
-.Vase-item.vase-style-3 { max-width: 250px; max-height: 200px; margin-left: 60px;}
-.Vase-item.vase-style-4 { max-width: 140px; max-height: 160px; }
-.Vase-item.vase-style-5 { max-width: 300px; max-height: 300px; margin-left: 80px; margin-bottom: 80px;} */
 .Vase-item.vase-style-6 { max-width: 300px; max-height: 200px; margin-bottom: 0px; }
-/* .Vase-item.vase-style-7 { max-width: 180px; max-height: 180px; margin-bottom: 30px; margin-left:40px;}
-.Vase-item.vase-style-8 { max-width: 180px; max-height: 180px; margin-bottom: 30px; margin-right: 40px;}
-.Vase-item.vase-style-9 { max-width: 300px; max-height: 200px; margin-bottom: -5px; margin-left:60px; margin-right: -65px;}
-.Vase-item.vase-style-10 { max-width: 180px; max-height: 180px; margin-bottom: -5px; margin-left:40px;} */
 
 /* Base style for the Sponsor placeholder */
 .Sponsor-placeholder {
@@ -97,8 +91,48 @@
     filter: brightness(1.2);
 }
 
-.sponsor-text-container .sponsor-text {
-    font-family: var(--font-marcellus), sans-serif;
+/* NEW Heading text */
+.sponsor-text-container .sponsor-heading {
+    font-family: var(--font-dela-gothic), 'Dela Gothic One', sans-serif;
+}
+
+/* NEW Subheading text */
+.sponsor-text-container .sponsor-subtitle {
+    font-family: var(--font-zen-maru), 'Zen Maru Gothic', sans-serif;
+}
+
+/* NEW Body text */
+.sponsor-text-container .sponsor-body {
+    font-family: var(--font-ibm-plex-mono), var(--font-plex-mono), monospace;
+}
+
+/* ---------------------------------------------------------------- */
+/* --- POLAROID CARD LARGER TYPOGRAPHY OVERRIDES --- */
+/* ---------------------------------------------------------------- */
+
+.sponsor-polaroid .sponsor-polaroid-tag {
+    font-size: clamp(0.75rem, 3.8cqw, 0.95rem) !important;
+    font-weight: 700 !important;
+    line-height: 1.1 !important;
+    padding: 0.2em 0.55em !important;
+}
+
+.sponsor-polaroid .sponsor-polaroid-title {
+    font-size: clamp(1.1rem, 6.4cqw, 1.55rem) !important;
+    line-height: 1.15 !important;
+    margin-bottom: 0.3em !important;
+}
+
+.sponsor-polaroid .sponsor-polaroid-text {
+    font-size: clamp(0.82rem, 4.2cqw, 1.05rem) !important;
+    line-height: 1.32 !important;
+    margin-bottom: 0.55em !important;
+}
+
+.sponsor-polaroid .sponsor-polaroid-btn {
+    font-size: clamp(0.82rem, 4.1cqw, 1rem) !important;
+    line-height: 1.2 !important;
+    padding: 0.45em 0.95em !important;
 }
 
 /* ---------------------------------------------------------------- */

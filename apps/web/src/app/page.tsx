@@ -7,15 +7,15 @@ import MLHBadge from "@/components/landing/MLHBadge";
 import FAQ from "./sections/FAQ/FAQ";
 import Testimonials from "@/app/sections/Testimonials/Testimonials";
 // import Countdown from "./sections/Countdown/Countdown";
-import Gallery from "@/components/Gallery/Gallery";
 // import FilmStrip from "@/components/FilmStrip/FilmStrip";
-import Stats from "@/components/Stats/Stats";
-import Donations from "./sections/Donations/Donations";
+// import Stats from "@/components/Stats/Stats";
+// import Donations from "./sections/Donations/Donations";
 import TeamComingSoon from "./sections/Team/TeamComingSoon";
 import CursorZones from "@/components/shared/CursorZones";
+import Freezer from "./sections/Freezer/Freezer";
+import Livestream from "./sections/Livestream/Livestream";
 // import Team from "./sections/Team/Team";
 // import Schedule from "./sections/Schedule/Schedule";
-// import Livestream from "./sections/Livestream/Livestream";
 // import Menu from "./sections/Menu/Menu";
 
 export default function Home() {
@@ -25,20 +25,21 @@ export default function Home() {
       <CursorZones />
       <MLHBadge />
       <WEMartScrollExperience>
-        {/* <Livestream/> */}
         {/* <Schedule/> */}
         {/* <Menu /> */}
         {/* <Countdown/> */}
         {/* <About /> */}
+        <Freezer />
         {/* <FilmStrip/> */}
-        <Gallery />
-        <Stats />
+        {/* <Stats /> */}
         <Testimonials />
         <Sponsor />
-        <Donations />
+        {/* <Donations /> */}
+        <Livestream />
         <FAQ />
         <TeamComingSoon />
         {/* <Team/> */}
+        {/* <Footer /> */}
       </WEMartScrollExperience>
     </div>
   );

@@ -16,20 +16,16 @@ const redis = new Redis({
 
 export default async function Page() {
 	const { userId } = auth();
-	if (!userId) return redirect("/sign-up");
+	if (!userId) return redirect("/sign-up?redirect_url=/register");
 
 	const user = await currentUser();
-	if (!user) return redirect("/sign-up");
+	if (!user) return redirect("/sign-up?redirect_url=/register");
 
 	const registration = await getUser(userId);
 	if (registration) return redirect("/dash");
 
-	const [defaultRegistrationEnabled, defaultSecretRegistrationEnabled]: (
-		| string
-		| null
-	)[] = await redis.mget(
+	const [defaultRegistrationEnabled]: (string | null)[] = await redis.mget(
 		`${process.env.HK_ENV}_config:registration:registrationEnabled`,
-		`${process.env.HK_ENV}_config:registration:secretRegistrationEnabled`,
 	);
 
 	if (parseRedisBoolean(defaultRegistrationEnabled, true) === true) {

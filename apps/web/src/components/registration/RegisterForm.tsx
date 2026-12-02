@@ -78,6 +78,10 @@ const checkboxClasses =
 const labelClasses =
 	"flex flex-row gap-x-1.5 font-ibm-plex-mono text-sm font-semibold text-[#C5D9EB]";
 
+const DIETARY_DISCLAIMER =
+	(c.registration as { dietaryDisclaimer?: string }).dietaryDisclaimer ??
+	"Please note that while we do our best to accommodate dietary restrictions, we cannot guarantee an allergen-free environment.";
+
 export default function RegisterForm({ defaultEmail }: RegisterFormProps) {
 	const [resumeFile, setResumeFile] = useState<File | null>(null);
 
@@ -1580,10 +1584,7 @@ export default function RegisterForm({ defaultEmail }: RegisterFormProps) {
 											</FormControl>
 											<div className="space-y-1 leading-none">
 												<FormLabel className="font-ibm-plex-mono text-xs font-normal leading-relaxed text-[#E4DFAA]">
-													{
-														c.registration
-															.dietaryDisclaimer
-													}{" "}
+													{DIETARY_DISCLAIMER}{" "}
 													<span className="text-[#EFB5D5]">
 														*
 													</span>

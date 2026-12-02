@@ -35,7 +35,7 @@ export default async function Page() {
 					<div className="relative top-0 z-50 h-16 w-full">
 						<div className="mx-auto grid h-full w-full max-w-7xl grid-flow-col grid-cols-2 px-2 sm:px-6 lg:max-w-full lg:px-8">
 							<div className="col-span-3 flex items-center justify-start gap-x-5 pl-4 md:pl-0">
-								<Link
+								<a
 									href={"/"}
 									className="mr-5 flex items-center gap-x-2"
 								>
@@ -48,7 +48,7 @@ export default async function Page() {
 										height={76}
 										className="object-contain drop-shadow-[0_0_10px_rgba(197,217,235,0.65)]"
 									/>
-								</Link>
+								</a>
 							</div>
 						</div>
 					</div>
@@ -172,11 +172,11 @@ export default async function Page() {
 					If you believe this is a mistake or have any questions, feel
 					free to reach out to us at {c.issueEmail}!
 				</p>
-				<Link href={"/"}>
+				<a href={"/"}>
 					<Button className="border-2 border-[#C5D9EB] bg-[#538FDD] font-dela-gothic text-white shadow-[3px_3px_0px_#EFB5D5] hover:bg-[#EFB5D5] hover:text-[#00072D]">
 						Return Home
 					</Button>
-				</Link>
+				</a>
 				<p className="text-center text-sm text-[#C5D9EB]">
 					Already registered?
 					<Link

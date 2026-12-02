@@ -6,7 +6,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 5rem 1.5rem 5rem;
+  padding: 2rem 1.5rem 5rem;
 }
 
 @media (min-width: 1024px) {
@@ -15,10 +15,13 @@
   }
 }
 
-/* ── Header image ── */
+/* ── Header / Aisle Title ── */
 .title-container {
   display: flex;
   flex-direction: column;
+  align-items: center;
+  margin-top: -1rem;
+  margin-bottom: 2.5rem;
 }
 
 .header-container {
@@ -97,6 +100,7 @@
 /* ── Description text ── */
 .livestream-text {
   color: #1F2A44;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-weight: 500;
   font-size: 1.125rem;
   line-height: 1.75rem;
@@ -124,7 +128,7 @@
   align-items: center;
   background: #4F8EE0;
   color: #fff;
-  font-family: var(--font-ibm-plex-mono);
+  font-family: var(--font-ibm-plex-mono), "IBM Plex Mono", monospace;
   font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.15em;
@@ -172,6 +176,7 @@
   width: 100%;
   aspect-ratio: 2220 / 490;
   overflow: hidden;
+  z-index: 1;
 }
 
 .belt-img {
@@ -188,13 +193,13 @@
   top: 38%;
   left: -8%;
   image-rendering: pixelated;
-  animation: belt-move 17.5s linear infinite;
+  animation: belt-move 24.5s linear infinite;
 }
 
 @keyframes belt-move {
-  from { left: 86%; opacity: 0; }
+  from { left: 82%; opacity: 0; }
   8% { opacity: 1; }
-  92% { opacity: 1; }
+  90% { opacity: 1; }
   to { left: 6%; opacity: 0; }
 }
 
@@ -214,11 +219,12 @@
   position: relative;
   width: 100%;
   max-width: 40rem;
+  z-index: 2;
 }
 
 .recap-sign {
   position: absolute;
-  top: -1.25rem;
+  top: -1.75rem;
   left: 0.5rem;
   z-index: 1;
   padding: 0.25rem 0.75rem;
@@ -226,15 +232,16 @@
   color: #1F2A44;
   border: 3px solid #1F2A44;
   border-radius: 0.5rem;
-  font-family: var(--font-zen-maru);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 1.25rem;
 }
 
 .checkout-title {
-  font-family: var(--font-dela-gothic);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-weight: 800;
   color: #1F2A44;
-  font-size: clamp(2rem, 6vw, 4rem);
+  font-size: clamp(1.75rem, 4vw, 3rem);
 }
 
 @media (min-width: 768px) {
@@ -250,8 +257,8 @@
 
   .belt {
     flex: 1 1 0;
-    margin-left: -3%;
-    margin-bottom: 4%;
+    margin-left: -15%;
+    margin-bottom: -0.9%; /* sink belt so its bottom lines up with the register base */
   }
 }
 
@@ -262,29 +269,19 @@
   .belt-item { width: 9%; top: 16%; }
 }
 
-.checkout-title { font-size: clamp(1.75rem, 4vw, 3rem); }
-.recap-sign { font-size: 1.25rem; top: -1.75rem; }
-
-/* belt's left end tucks behind the register/TV unit so the two read as connected */
-.checkout-tv { z-index: 2; }
-.belt { z-index: 1; }
-
-@media (min-width: 768px) {
-  .belt { margin-left: -15%; margin-bottom: -0.9%; } /* sink belt so its bottom lines up with the register base */
-}
-
-/* grocery-store aisle sign heading (scoped here: Annie's globals.css no longer defines .aisle-heading) */
+/* grocery-store aisle sign heading */
 .livestream-container .aisle-heading {
   display: block;
   width: min(100%, 26rem);
-  margin: 0 auto 2.5rem;
+  margin: 0 auto 2rem;
   padding: 0.5rem 1rem;
-  background: #4F8EE0;
+  background: #538FDD;
   color: #fff;
   border: 4px solid #F0D4E2;
   border-radius: 0.75rem;
   box-shadow: 0 6px 0 #1F2A44;
-  font-family: var(--font-dela-gothic);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-weight: 800;
   font-size: clamp(1rem, 2.4vw, 1.5rem);
   text-align: center;
 }

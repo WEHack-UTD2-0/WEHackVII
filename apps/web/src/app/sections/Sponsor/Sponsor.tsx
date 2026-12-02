@@ -21,6 +21,10 @@ const SPONSORS: SponsorItem[] = [
 
 const GACHAPON_DIR = '/img/static/images/sponsors/2026-2027%20WEHack';
 
+const INK = '#4a3a30';
+const SANS_FONT = "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+const MONO_FONT = "'IBM Plex Mono', monospace";
+
 const MACHINES: Record<
     Tier,
     {
@@ -100,8 +104,8 @@ const TierGroup: React.FC<{ tier: Tier; label: string }> = ({ tier, label }) => 
         <div className="tier-group">
             <span className="tier-pill">{label}</span>
             <div className="tier-machines">
-                {items.map((s) => (
-                    <Gachapon key={s.name} {...s} />
+                {items.map((s, idx) => (
+                    <Gachapon key={`${tier}-${s.name}-${idx}`} {...s} />
                 ))}
             </div>
         </div>
@@ -131,21 +135,18 @@ const SponsorPolaroid: React.FC = () => (
             draggable={false}
         />
 
-        {/* Green strip above the window — tag in the top right */}
-        <div className="sponsor-polaroid-top">
-            <span className="sponsor-polaroid-tag">AGES 18+</span>
-        </div>
-
         {/* Green area under the window */}
         <div className="sponsor-polaroid-body">
-            <p className="sponsor-polaroid-title">CAPSULE TOYS</p>
+            <p className="sponsor-polaroid-title">WANT TO SPONSOR WEHACK?</p>
             <p className="sponsor-polaroid-text">
-                Cool new sponsor-themed toys for just 75¢. Collect them all!
+                Interested in supporting WEHack 2027? We&apos;d love to hear from you!
             </p>
-            {/* Placeholder — no action yet */}
-            <button type="button" className="sponsor-polaroid-btn">
+            <a
+                href="mailto:wehackutd@gmail.com"
+                className="sponsor-polaroid-btn inline-flex items-center justify-center no-underline"
+            >
                 Become a sponsor →
-            </button>
+            </a>
         </div>
     </div>
 );
@@ -156,48 +157,78 @@ const SponsorPolaroid: React.FC = () => (
 const Sponsor: React.FC = () => {
     return (
         <div className='Sponsor-container w-full h-auto flex flex-col items-center p-6 py-20' id="Sponsor">
-            {/* Contact Info */}
+            {/* Big Register Now CTA Button above Sponsors */}
+            <div className="mb-14 flex flex-col items-center justify-center">
+                <a
+                    href="https://events.mlh.com/events/14391-wehack-2027"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-3 rounded-full border-[3px] border-[#142952] bg-[#538FDD] px-10 py-5 font-sans text-xl font-extrabold uppercase tracking-wider text-[#FFFDF7] shadow-[0_6px_0_#142952] transition-all duration-150 hover:-translate-y-1 hover:bg-[#EFB5D5] hover:text-[#142952] active:translate-y-0.5 sm:px-14 sm:py-6 sm:text-2xl md:text-3xl"
+                >
+                    <span>Register Now</span>
+                    <span aria-hidden="true">→</span>
+                </a>
+            </div>
+
+            {/* Aisle Sign matching Freezer, Magazines, Livestream, and FAQ in #E4DFAA */}
+            <div className="mb-8 flex justify-center">
+                <div
+                    style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: 'clamp(10px, 1vw, 16px)',
+                        background: '#E4DFAA',
+                        padding: 'clamp(8px, .9vw, 14px) clamp(14px, 1.5vw, 24px)',
+                        borderRadius: 8,
+                        border: `1.8px solid ${INK}`,
+                        boxShadow: '0 4px 7px rgba(74, 58, 48, .28)',
+                        color: INK,
+                    }}
+                >
+                    <span
+                        style={{
+                            fontFamily: MONO_FONT,
+                            fontWeight: 500,
+                            fontSize: 'clamp(10px, .85vw, 14px)',
+                            background: '#fff',
+                            color: '#76aecc',
+                            padding: '3px 7px',
+                            borderRadius: 3,
+                            textTransform: 'uppercase',
+                        }}
+                    >
+                        AISLE 01
+                    </span>
+                    <span
+                        style={{
+                            fontFamily: SANS_FONT,
+                            fontWeight: 800,
+                            fontSize: 'clamp(16px, 1.6vw, 26px)',
+                            letterSpacing: '0.03em',
+                            textTransform: 'uppercase',
+                        }}
+                    >
+                        SPONSORS
+                    </span>
+                </div>
+            </div>
+
+            {/* Section Heading matching "Back issues" in Magazines.tsx */}
             <div className="sponsor-text-container flex flex-col gap-y-4 flex-wrap items-center justify-center mb-16 text-center">
                 <h2
-                    className="sponsor-heading text-4xl sm:text-5xl md:text-6xl tracking-wide"
+                    className="wemart-section-heading"
                     style={{
-                        fontFamily: "var(--font-dela-gothic), 'Dela Gothic One', 'Zen Maru Gothic', sans-serif",
-                        color: "#538FDD",
-                        textShadow: `
-                            -2px -2px 0 #FFFDF7,
-                             2px -2px 0 #FFFDF7,
-                            -2px  2px 0 #FFFDF7,
-                             2px  2px 0 #FFFDF7,
-                             4px  4px 0 #EFB5D5
-                        `,
+                        margin: 0,
+                        fontFamily: "'Yusei Magic', sans-serif",
+                        fontWeight: 400,
+                        fontSize: 'clamp(36px, 6.6vw, 112px)',
+                        lineHeight: 1.05,
+                        color: INK,
+                        textShadow: 'none',
                     }}
                 >
                     2027 Sponsors Coming Soon
                 </h2>
-                <p
-                    className="sponsor-subtitle text-lg sm:text-xl md:text-2xl font-bold max-w-3xl"
-                    style={{
-                        fontFamily: "var(--font-zen-maru), 'Zen Maru Gothic', sans-serif",
-                        color: "#D63384",
-                        textShadow: `
-                            -1.5px -1.5px 0 #FFFDF7,
-                             1.5px -1.5px 0 #FFFDF7,
-                            -1.5px  1.5px 0 #FFFDF7,
-                             1.5px  1.5px 0 #FFFDF7,
-                             0 2px 10px rgba(255, 253, 247, 0.9)
-                        `,
-                    }}
-                >
-                    Interested in sponsoring WEHack 2027? Contact us at{" "}
-                    <a
-                        href="mailto:wehackutd@gmail.com"
-                        className="underline decoration-2 underline-offset-4 transition-colors hover:text-[#142952]"
-                        style={{ color: "#538FDD" }}
-                    >
-                        wehackutd@gmail.com
-                    </a>
-                    !
-                </p>
             </div>
 
             <div className="gachapon-grid">

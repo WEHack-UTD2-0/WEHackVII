@@ -1,17 +1,17 @@
 "use client";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import "./Team.css";
-import { delaGothicOne, ibmPlexMono, zenMaruGothic, gangOfThree } from "./fonts";
+import { ibmPlexMono, zenMaruGothic, gangOfThree } from "./fonts";
 
 /* Design assets live in /public/img/static/images/team/ */
 const ASSET = "/img/static/images/team";
 
 /**
- * The three receipt designs. Numbers are % of the receipt's height, measured
- * from the artwork, so text lines up with the printed lines on every receipt:
- *  dbl  = bottom of the double line under the title
- *  dash = the dashed line          bar = top of the barcode
- *  top  = top of the double line (title sits above it)
+- The three receipt designs. Numbers are % of the receipt's height, measured
+- from the artwork, so text lines up with the printed lines on every receipt:
+-  dbl  = bottom of the double line under the title
+-  dash = the dashed line          bar = top of the barcode
+-  top  = top of the double line (title sits above it)
  */
 const RECEIPTS = {
   "01": { src: `${ASSET}/receipt-01.png`, ratio: 813 / 1313, top: 17.44, dbl: 19.19, dashTop: 76.47, dash: 76.69, bar: 84.23 },
@@ -207,89 +207,106 @@ const Team: React.FC = () => {
   );
 
   return (
-    <section
-      id="teams"
-      ref={sectionRef}
-      className={`tm-section ${zoomed ? "is-zoomed" : ""} ${delaGothicOne.variable} ${ibmPlexMono.variable} ${zenMaruGothic.variable} ${gangOfThree.variable}`}
-    >
-      <div className="tm-sticky">
-        {/* Left column: heading, chip, pager */}
-        <div className="tm-copy">
-          <h2 className="tm-title">
-            Meet the
-            <br />
-            staff!
-          </h2>
-          <div className="tm-chip">
-            <span className="tm-chip-tag">BASKET</span>
-            <span className="tm-chip-label">THE TEAMS</span>
-          </div>
-          <div className="tm-pager">
-            <button type="button" className="tm-btn" onClick={prev}>
-              ← Prev
-            </button>
-            <span className="tm-count">
-              {front + 1} / {N}
-            </span>
-            <button type="button" className="tm-btn tm-btn-next" onClick={next}>
-              Next →
-            </button>
-          </div>
-        </div>
-
-        {/* Right: shopping basket with the receipts */}
-        <div className="tm-basket">
-          <img className="tm-basket-img" src={BASKET} alt="" draggable={false} onError={hideOnError} />
-          {cards.map((c) => (
-            <div
-              key={c.name}
-              className="tm-card-pos"
+    <>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Yusei+Magic&display=swap"
+      />
+      <section
+        id="teams"
+        ref={sectionRef}
+        className={`tm-section ${zoomed ? "is-zoomed" : ""} ${ibmPlexMono.variable} ${zenMaruGothic.variable} ${gangOfThree.variable}`}
+      >
+        <div className="tm-sticky">
+          {/* Left column: heading, chip, pager */}
+          <div className="tm-copy">
+            <h2
               style={{
-                left: c.x,
-                top: c.y,
-                zIndex: c.z,
-                transform: `translate(-50%, calc(-50% + (1 - var(--t${c.i}, 0)) * -130vh))`,
+                margin: 0,
+                fontFamily: "'Yusei Magic', sans-serif",
+                fontWeight: 400,
+                fontSize: "clamp(36px, 6.6vw, 112px)",
+                lineHeight: 1.05,
+                color: "#4a3a30",
+                textShadow: "none",
+                WebkitTextStroke: "0",
               }}
             >
-              <div
-                className="tm-card"
-                style={{ transform: c.fan }}
-                onClick={() => open(c.i)}
-                role="button"
-                tabIndex={0}
-                aria-label={`View ${c.name} receipt`}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    open(c.i);
-                  }
-                }}
-              >
-                <Receipt team={c} />
-              </div>
+              Meet the
+              <br />
+              staff!
+            </h2>
+            <div className="tm-chip">
+              <span className="tm-chip-tag">BASKET</span>
+              <span className="tm-chip-label">THE TEAMS</span>
             </div>
-          ))}
-          {/* Same basket image again, middle cut out, so the rim sits over the receipts */}
-          <img className="tm-basket-img tm-basket-front" src={BASKET} alt="" draggable={false} onError={hideOnError} />
-        </div>
-
-        {/* Zoomed-in receipt: appears when browsing with Prev / Next */}
-        {zoomed && (
-          <>
-            <div className="tm-backdrop" onClick={close} aria-hidden="true" />
-            <div className="tm-zoom" role="dialog" aria-label={`${TEAMS[front].name} receipt`}>
-              {/* key makes the zoom-in animation replay on every Prev / Next */}
-              <div key={front} className="tm-zoom-card" style={{ ["--tilt" as string]: `${TILTS[front]}deg` }}>
-                <Receipt team={TEAMS[front]} big />
-              </div>
-              <button type="button" className="tm-zoom-close" onClick={close} aria-label="Close">
-                ✕
+            <div className="tm-pager">
+              <button type="button" className="tm-btn" onClick={prev}>
+                ← Prev
+              </button>
+              <span className="tm-count">
+                {front + 1} / {N}
+              </span>
+              <button type="button" className="tm-btn tm-btn-next" onClick={next}>
+                Next →
               </button>
             </div>
-          </>
-        )}
-      </div>
-    </section>
+          </div>
+
+          {/* Right: shopping basket with the receipts */}
+          <div className="tm-basket">
+            <img className="tm-basket-img" src={BASKET} alt="" draggable={false} onError={hideOnError} />
+            {cards.map((c) => (
+              <div
+                key={c.name}
+                className="tm-card-pos"
+                style={{
+                  left: c.x,
+                  top: c.y,
+                  zIndex: c.z,
+                  transform: `translate(-50%, calc(-50% + (1 - var(--t${c.i}, 0)) * -130vh))`,
+                }}
+              >
+                <div
+                  className="tm-card"
+                  style={{ transform: c.fan }}
+                  onClick={() => open(c.i)}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`View ${c.name} receipt`}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      open(c.i);
+                    }
+                  }}
+                >
+                  <Receipt team={c} />
+                </div>
+              </div>
+            ))}
+            {/* Same basket image again, middle cut out, so the rim sits over the receipts */}
+            <img className="tm-basket-img tm-basket-front" src={BASKET} alt="" draggable={false} onError={hideOnError} />
+          </div>
+
+          {/* Zoomed-in receipt: appears when browsing with Prev / Next */}
+          {zoomed && (
+            <>
+              <div className="tm-backdrop" onClick={close} aria-hidden="true" />
+              <div className="tm-zoom" role="dialog" aria-label={`${TEAMS[front].name} receipt`}>
+                {/* key makes the zoom-in animation replay on every Prev / Next */}
+                <div key={front} className="tm-zoom-card" style={{ ["--tilt" as string]: `${TILTS[front]}deg` }}>
+                  <Receipt team={TEAMS[front]} big />
+                </div>
+                <button type="button" className="tm-zoom-close" onClick={close} aria-label="Close">
+                  ✕
+                </button>
+              </div>
+            </>
+          )}
+        </div>
+      </section>
+    </>
   );
 };
 

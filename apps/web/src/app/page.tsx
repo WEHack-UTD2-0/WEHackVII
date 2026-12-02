@@ -30,13 +30,13 @@ export default function Home() {
         {/* <Menu /> */}
         {/* <Countdown/> */}
         {/* <About /> */}
+        <Sponsor />
         <Freezer />
         {/* <FilmStrip/> */}
         {/* <Stats /> */}
-        <Sponsor />
         {/* <Donations /> */}
-        <Livestream />
         <StandAndList />
+        <Livestream />
         <TeamComingSoon />
         {/* <Team/> */}
         {/* <Footer /> */}

@@ -12,12 +12,18 @@ export const NEXT_YEAR = "2027";
 //   "mag-2026-cover": "/img/wemart/mags/2026-cover.jpg",   (and -p1 for the inside photo)
 export const photos: Record<string, string> = {
 	// Issue viewer: first page (cover) of each back issue
-	"mag-2026-cover": "/img/wemart/issues/2026.jpg", // Night at the Museum poster
-	"mag-2025-cover": "/img/wemart/issues/2025.jpg", // Timeless Moments Await flyer
-	"mag-2024-cover": "/img/wemart/issues/2024.jpg", // Enchanted to be Here logo
-	"mag-2023-cover": "/img/wemart/issues/2023.jpg", // Adventure is Out There backdrop
-	"mag-2022-cover": "/img/wemart/issues/2022.jpg", // The Future is Now registration post
-	"mag-2020-cover": "/img/wemart/issues/2020.png", // Robotics logo (transparent, 300×300)
+	"mag-2026-cover": "/img/wemart/issues/2026-cover.jpg", // Night at the Museum poster
+	"mag-2025-cover": "/img/wemart/issues/2025-cover.jpg", // Timeless Moments Await flyer
+	"mag-2024-cover": "/img/wemart/issues/2024-cover.jpg", // Enchanted to be Here logo
+	"mag-2023-cover": "/img/wemart/issues/2023-cover.jpg", // Adventure is Out There backdrop
+	"mag-2022-cover": "/img/wemart/issues/2022-cover.jpg", // The Future is Now registration post
+	"mag-2020-cover": "/img/wemart/issues/2020-cover.png", // Robotics logo (transparent, 300×300)
+	"mag-2026-p1": "/img/wemart/issues/2026-photo.jpg", // group photo
+	"mag-2025-p1": "/img/wemart/issues/2025-photo.jpg", // group photo
+	"mag-2024-p1": "/img/wemart/issues/2024-photo.jpg", // group photo
+	"mag-2023-p1": "/img/wemart/issues/2023-photo.jpg", // group photo
+	"mag-2022-p1": "/img/wemart/issues/2022-photo.jpg", // group photo
+	"mag-2020-p1": "/img/wemart/issues/2020-photo.jpg", // group photo
 };
 // Cover art that is a logo on a transparent background: shown without the outlined frame,
 // centred and no larger than the file itself.

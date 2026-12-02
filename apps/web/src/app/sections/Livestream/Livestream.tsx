@@ -5,45 +5,76 @@ function LiveStream() {
   return (
     <div className='livestream-container' id="LiveStream">
 
+      {/* Aisle Sign matching the other sections */}
       <div className="title-container">
-        <div className="header-container">
-          <div className="header-img-wrap">
-            <h2 className="aisle-heading">Aisle 3 · Live Stream</h2>
-          </div>
+        <div
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: "clamp(10px, 1vw, 16px)",
+            background: "#538FDD",
+            padding: "clamp(8px, .9vw, 14px) clamp(14px, 1.5vw, 24px)",
+            borderRadius: 8,
+            border: "1.8px solid #4a3a30",
+            boxShadow: "0 4px 7px rgba(74, 58, 48, .28)",
+            color: "#FFFDF7",
+          }}
+        >
+          <span
+            style={{
+              fontFamily: "'IBM Plex Mono', monospace",
+              fontWeight: 500,
+              fontSize: "clamp(10px, .85vw, 14px)",
+              background: "#fff",
+              color: "#538FDD",
+              padding: "3px 7px",
+              borderRadius: 3,
+            }}
+          >
+            AISLE 05
+          </span>
+          <span
+            style={{
+              fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+              fontWeight: 800,
+              fontSize: "clamp(16px, 1.6vw, 26px)",
+              letterSpacing: "0.03em",
+            }}
+          >
+            LIVE STREAM
+          </span>
         </div>
       </div>
 
       <div className="livestream-content">
-        <h3 className="checkout-title">Ring it up</h3>
-
         <div className="checkout">
-        <div className="checkout-tv">
-          <span className="recap-sign"><span className="jp-text">お会計</span> · Recap</span>
-          {/* iframe is positioned over the screen area of the TV png (1216x1181) */}
-          <img src="/img/static/images/wemart-tv.png" alt="" className="w-full h-auto block" />
-          <iframe
-            className="absolute bg-black"
-            style={{ left: '5.6%', top: '20.4%', width: '82.5%', height: '42.6%' }}
-            src="https://www.youtube.com/embed/HMght4Po7KM"
-            title="WEHack live stream"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowFullScreen
-          />
-        </div>
-
-        {/* conveyor: items slide right to left toward the register under the TV; swap the `belt-move` left values to reverse */}
-        <div className="belt" aria-hidden="true">
-          <img src="/img/static/images/conveyor/belt.png" alt="" className="belt-img" />
-          {[1, 2, 3, 4, 5, 6, 7].map((n) => (
-            <img
-              key={n}
-              src={`/img/static/images/conveyor/item-${n}.png`}
-              alt=""
-              className="belt-item"
-              style={{ animationDelay: `${-(n - 1) * 2.5}s` }}
+          <div className="checkout-tv">
+            <span className="recap-sign" style={{ fontFamily: "'Gang of Three', fantasy, cursive" }}>Recap</span>
+            {/* iframe is positioned over the screen area of the TV png (1216x1181) */}
+            <img src="/img/static/images/wemart-tv.png" alt="" className="w-full h-auto block" />
+            <iframe
+              className="absolute bg-black"
+              style={{ left: '5.6%', top: '20.4%', width: '82.5%', height: '42.6%' }}
+              src="https://www.youtube.com/embed/HMght4Po7KM"
+              title="WEHack live stream"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
             />
-          ))}
-        </div>
+          </div>
+
+          {/* conveyor: items slide right to left toward the register under the TV; swap the `belt-move` left values to reverse */}
+          <div className="belt" aria-hidden="true">
+            <img src="/img/static/images/conveyor/belt.png" alt="" className="belt-img" />
+            {[1, 2, 3, 4, 5, 6, 7].map((n) => (
+              <img
+                key={n}
+                src={`/img/static/images/conveyor/item-${n}.png`}
+                alt=""
+                className="belt-item"
+                style={{ animationDelay: `${-(n - 1) * 3.5}s` }}
+              />
+            ))}
+          </div>
         </div>
 
         <a

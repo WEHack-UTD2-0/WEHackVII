@@ -98,7 +98,7 @@ export default function WEMartScrollExperience({
   const storeDarkRef = useRef<HTMLDivElement>(null);
   const darkTintRef = useRef<HTMLDivElement>(null);
 
-  // Yellow translucent content backdrop & transitions
+  // Beige/cream translucent content backdrop & transitions
   const yellowVeilRef = useRef<HTMLDivElement>(null);
   const whiteFlashRef = useRef<HTMLDivElement>(null);
   const thankYouRef = useRef<HTMLDivElement>(null);
@@ -164,10 +164,10 @@ export default function WEMartScrollExperience({
       const entryScrollable = Math.max(1, entryRect.height - vh);
       const pEntry = clamp01(-entryRect.top / entryScrollable);
 
-      // 2. Content section visibility progress
+      // 2. Content section visibility progress (extended slightly for wider scroll buffer)
       const contentRect = contentWrapperRef.current.getBoundingClientRect();
-      const contentStartT = clamp01((vh - contentRect.top) / (vh * 0.55));
-      const contentEndT = clamp01(contentRect.bottom / (vh * 0.55));
+      const contentStartT = clamp01((vh * 1.15 - contentRect.top) / (vh * 0.65));
+      const contentEndT = clamp01((contentRect.bottom + vh * 0.15) / (vh * 0.65));
       const yellowVeilOpacity = contentStartT * contentEndT;
 
       // 3. Exit runway progress (0 -> 1)
@@ -602,7 +602,7 @@ export default function WEMartScrollExperience({
           }}
         />
 
-        {/* 2. Translucent Cream/Yellow Veil over Store Aisle for Content Sections */}
+        {/* 2. Wider, More Solid Beige/Cream Veil over Store Aisle for Content Sections */}
         <div
           ref={yellowVeilRef}
           style={{
@@ -611,7 +611,7 @@ export default function WEMartScrollExperience({
             opacity: 0,
             zIndex: 5,
             background:
-              "linear-gradient(90deg, rgba(244, 239, 224, 0.50) 0%, rgba(244, 239, 224, 0.88) 22%, rgba(244, 239, 224, 0.92) 50%, rgba(244, 239, 224, 0.88) 78%, rgba(244, 239, 224, 0.50) 100%)",
+              "linear-gradient(90deg, rgba(244, 239, 224, 0.72) 0%, rgba(244, 239, 224, 0.96) 10%, rgba(244, 239, 224, 0.97) 50%, rgba(244, 239, 224, 0.96) 90%, rgba(244, 239, 224, 0.72) 100%)",
           }}
         />
 
@@ -787,13 +787,13 @@ export default function WEMartScrollExperience({
                   width: "100%",
                   height: "100%",
                   boxSizing: "border-box",
-                  padding: "32px 24px",
+                  padding: "34px 26px",
                   display: "flex",
                   flexDirection: "column",
                   alignItems: "center",
                   justifyContent: "center",
                   textAlign: "center",
-                  gap: "13px",
+                  gap: "16px",
                 }}
               >
                 <h3
@@ -803,8 +803,8 @@ export default function WEMartScrollExperience({
                     fontFamily:
                       "'Dela Gothic One', 'Zen Maru Gothic', sans-serif",
                     color: "#538FDD",
-                    fontSize: "22px",
-                    lineHeight: 1.14,
+                    fontSize: "23px",
+                    lineHeight: 1.15,
                     letterSpacing: "0.02em",
                     textAlign: "center",
                     whiteSpace: "nowrap",
@@ -829,13 +829,12 @@ export default function WEMartScrollExperience({
                     fontFamily: "'Zen Maru Gothic', sans-serif",
                     fontWeight: 900,
                     color: "#00072D",
-                    fontSize: "14px",
-                    lineHeight: 1.24,
+                    fontSize: "15.5px",
+                    lineHeight: 1.3,
                     textAlign: "center",
                     textShadow: "0.75px 0.75px 0px rgba(255, 253, 247, 0.9)",
                   }}
                 >
-                  The purpose of{" "}
                   <span
                     style={{
                       color: "#D63384",
@@ -844,13 +843,14 @@ export default function WEMartScrollExperience({
                   >
                     WEHack
                   </span>{" "}
-                  is to create an{" "}
+                  is an{" "}
+                  <span style={{ color: "#2563EB" }}>inclusive hackathon</span>{" "}
+                  that empowers women, nonbinary individuals, and other
+                  underrepresented groups in technology to{" "}
                   <span style={{ color: "#2563EB" }}>
-                    inclusive and encouraging environment
-                  </span>{" "}
-                  for women, nonbinary genders, and all underrepresented groups
-                  in technology so that they can gain the skills and confidence
-                  to excel in future hackathons and the tech world.
+                    learn, create, and connect
+                  </span>
+                  .
                 </p>
 
                 <p
@@ -860,28 +860,27 @@ export default function WEMartScrollExperience({
                     fontFamily: "'Zen Maru Gothic', sans-serif",
                     fontWeight: 900,
                     color: "#00072D",
-                    fontSize: "14px",
-                    lineHeight: 1.24,
+                    fontSize: "15.5px",
+                    lineHeight: 1.3,
                     textAlign: "center",
                     textShadow: "0.75px 0.75px 0px rgba(255, 253, 247, 0.9)",
                   }}
                 >
-                  We aim to empower underrepresented individuals to harness
-                  their skills by building{" "}
+                  From{" "}
                   <span style={{ color: "#2563EB" }}>
-                    software or hardware projects
+                    building projects and attending workshops
                   </span>{" "}
-                  of their own. Whether it&apos;s networking with sponsors,
-                  attending workshops, or competing for{" "}
+                  to networking with sponsors and{" "}
                   <span
                     style={{
                       color: "#D63384",
                       textShadow: "0.75px 0.75px 0px #FFFDF7",
                     }}
                   >
-                    challenges and prizes
+                    competing for prizes
                   </span>
-                  , WEHack offers unique takeaways all weekend.
+                  , WEHack is a place to grow your skills, explore new ideas,
+                  and find your community!
                 </p>
               </div>
             </div>
@@ -1162,8 +1161,11 @@ export default function WEMartScrollExperience({
           style={{ height: "420vh", width: "100%", pointerEvents: "none" }}
         />
 
-        {/* MAIN CONTENT SECTIONS */}
-        <div ref={contentWrapperRef} className="relative w-full">
+        {/* MAIN CONTENT SECTIONS (Padded wrapper so beige veil extends generously beyond sections) */}
+        <div
+          ref={contentWrapperRef}
+          className="relative w-full py-12 sm:py-16"
+        >
           {children}
         </div>
 

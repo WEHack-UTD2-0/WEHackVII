@@ -212,9 +212,18 @@ export default function Magazines() {
 					<div className="mag-leaf" style={leaf(1)}>
 						<div className="mag-face" style={{ ...face(PAPER), padding: "clamp(14px,2.4vw,26px)", gap: 10 }}>
 							<span style={label}>Photo special</span>
-							<div style={{ ...panel, flex: 1, background: cur.bg }}>
-								<Photo plain id={`mag-${cur.year}-p1`} label="Highlight photo" />
-							</div>
+							{photos[`mag-${cur.year}-p1`] ? (
+								// Frame hugs the photo, like the cover art
+								<div style={{ flex: 1, minHeight: 0, position: "relative" }}>
+									<div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>
+										<img src={photos[`mag-${cur.year}-p1`]} alt={`WEHack ${cur.year} group photo`} draggable={false} style={{ ...panel, display: "block", maxWidth: "100%", maxHeight: "100%", width: "auto", height: "auto" }} />
+									</div>
+								</div>
+							) : (
+								<div style={{ ...panel, flex: 1, background: cur.bg }}>
+									<Photo plain id={`mag-${cur.year}-p1`} label="Highlight photo" />
+								</div>
+							)}
 							<span style={{ fontWeight: 800, fontSize: "clamp(13px,1.5vw,16px)" }}>WEHack {cur.year}</span>
 						</div>
 						<div className="mag-face back cover" style={{ ...face(cur.bg), alignItems: "center", justifyContent: "center", gap: 12, textAlign: "center", padding: 20 }}>
@@ -255,10 +264,9 @@ export default function Magazines() {
 	return (
 		<section id="archive" className="mag-layout" style={{ padding: "clamp(40px,6vh,72px) 20px", color: INK }}>
 			<div className="mag-intro" style={{ display: "flex", flexDirection: "column", gap: "clamp(16px,2.6vw,40px)" }}>
-				<div style={{ display: "flex", alignItems: "center", gap: "clamp(10px,1vw,16px)", background: "#BCD5D8", padding: "clamp(8px,.9vw,14px) clamp(14px,1.5vw,24px)", borderRadius: 8, border: `1.8px solid ${INK}`, boxShadow: "0 4px 7px rgba(74,58,48,.28)" }}>
-					<span style={{ font: `500 clamp(10px,.85vw,14px) ${MONO}`, background: "#fff", color: "#76aecc", padding: "3px 7px", borderRadius: 3 }}>AISLE 04</span>
+				<div style={{ display: "flex", alignItems: "center", gap: "clamp(10px,1vw,16px)", background: "#c5d9eb", padding: "clamp(8px,.9vw,14px) clamp(14px,1.5vw,24px)", borderRadius: 8, border: `1.8px solid ${INK}`, boxShadow: "0 4px 7px rgba(74,58,48,.28)" }}>
+					<span style={{ font: `500 clamp(10px,.85vw,14px) ${MONO}`, background: "#fff", color: "#76aecc", padding: "3px 7px", borderRadius: 3 }}>AISLE 03</span>
 					<span style={{ fontFamily: YUSEI, fontSize: "clamp(16px,1.6vw,26px)" }}>MAGAZINES</span>
-					<span style={{ fontWeight: 700, fontSize: "clamp(15px,1.4vw,22px)" }}>雑誌</span>
 				</div>
 				<h2 style={{ margin: 0, fontFamily: YUSEI, fontWeight: 400, fontSize: "clamp(36px,6.6vw,112px)", lineHeight: 1.05 }}>
 					Back issues, <span style={{ whiteSpace: "nowrap" }}>{newest}–{oldest}</span>

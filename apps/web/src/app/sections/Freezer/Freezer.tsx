@@ -16,6 +16,12 @@ const smooth = (x: number) => {
   return t * t * (3 - 2 * t);
 };
 
+const INK = "#4a3a30";
+const SANS_FONT = "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+const YUSEI_FONT = "'Yusei Magic', sans-serif";
+const GANG_OF_THREE_FONT = "'Gang of Three', fantasy, cursive";
+const MONO_FONT = "'IBM Plex Mono', monospace";
+
 function Freezer() {
   const win = useRef<HTMLDivElement>(null);
 
@@ -52,12 +58,74 @@ function Freezer() {
 
   return (
     <section className="freezer-section" id="Freezer">
-      <div className="freezer-head">
-        <span className="freezer-tag">
-          <span className="freezer-tag-aisle">Aisle 02</span>
-          Ice Cream <span className="freezer-jp">アイス</span>
-        </span>
-        <h2 className="freezer-title">Freshly frozen memories</h2>
+      <div
+        className="freezer-head"
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          textAlign: "center",
+          gap: "clamp(16px, 2.6vw, 40px)",
+          color: INK,
+        }}
+      >
+        {/* Aisle badge matching Magazines.tsx in #EFB5D5 */}
+        <div
+          className="freezer-tag"
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: "clamp(10px, 1vw, 16px)",
+            background: "#EFB5D5",
+            padding: "clamp(8px, .9vw, 14px) clamp(14px, 1.5vw, 24px)",
+            borderRadius: 8,
+            border: `1.8px solid ${INK}`,
+            boxShadow: "0 4px 7px rgba(74, 58, 48, .28)",
+            color: INK,
+          }}
+        >
+          <span
+            className="freezer-tag-aisle"
+            style={{
+              fontFamily: MONO_FONT,
+              fontWeight: 500,
+              fontSize: "clamp(10px, .85vw, 14px)",
+              background: "#fff",
+              color: "#76aecc",
+              padding: "3px 7px",
+              borderRadius: 3,
+              textTransform: "uppercase",
+            }}
+          >
+            AISLE 02
+          </span>
+          <span
+            style={{
+              fontFamily: SANS_FONT,
+              fontWeight: 800,
+              fontSize: "clamp(16px, 1.6vw, 26px)",
+              letterSpacing: "0.03em",
+              textTransform: "uppercase",
+            }}
+          >
+            ICE CREAM
+          </span>
+        </div>
+
+        {/* Heading matching "Back issues" font, weight, color, and size */}
+        <h2
+          className="freezer-title wemart-freezer-heading"
+          style={{
+            margin: 0,
+            fontFamily: YUSEI_FONT,
+            fontWeight: 400,
+            fontSize: "clamp(36px, 6.6vw, 112px)",
+            lineHeight: 1.05,
+            color: INK,
+          }}
+        >
+          Freshly Frozen Memories
+        </h2>
       </div>
 
       <div className="freezer-cabinet">
@@ -93,7 +161,15 @@ function Freezer() {
         </div>
 
         <div className="freezer-bar">
-          <span className="freezer-label">アイスクリーム</span>
+          <span
+            className="freezer-label wemart-freezer-brand"
+            style={{
+              fontFamily: GANG_OF_THREE_FONT,
+              letterSpacing: "0.05em",
+            }}
+          >
+            WEHACK
+          </span>
           <span className="freezer-temp">-18°C · KEEP FROZEN</span>
         </div>
       </div>

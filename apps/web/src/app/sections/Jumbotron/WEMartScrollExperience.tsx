@@ -1053,7 +1053,7 @@ export default function WEMartScrollExperience({
           }}
         />
 
-        {/* 4. Hero Title Overlay (Original Large Left-Aligned Text Moved Down Below Navbar) */}
+        {/* 4. Hero Title Overlay (Scaled Down Slightly & Moved Up ~0.5 in) */}
         <div
           ref={heroTextRef}
           className="jumboText-container jumbotron-text-overlay absolute inset-0"
@@ -1065,9 +1065,9 @@ export default function WEMartScrollExperience({
             alignItems: "flex-start",
           }}
         >
-          <div className="mt-24 flex flex-col items-start text-left sm:mt-28 md:ml-[1.5rem] md:mt-[7.5rem]">
+          <div className="mt-12 flex flex-col items-start text-left sm:mt-16 md:ml-[1.5rem] md:mt-[4.5rem]">
             <h1
-              className="my-2 text-5xl tracking-wider sm:text-7xl md:text-8xl lg:text-9xl"
+              className="my-1 text-4xl tracking-wider sm:text-6xl md:text-7xl lg:text-8xl"
               style={{
                 fontFamily: "'Gang of Three', fantasy, cursive",
                 color: "#0A2259",
@@ -1088,7 +1088,7 @@ export default function WEMartScrollExperience({
             </h1>
 
             <h2
-              className="mt-2 text-xl tracking-wider sm:text-2xl md:text-3xl lg:text-4xl"
+              className="mt-1 text-xl tracking-wider sm:text-2xl md:text-3xl lg:text-4xl"
               style={{
                 fontFamily: "'Gang of Three', fantasy, cursive",
                 color: "#538FDD",

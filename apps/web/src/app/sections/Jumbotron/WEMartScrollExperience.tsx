@@ -1128,18 +1128,18 @@ export default function WEMartScrollExperience({
           }}
         >
           <p
-            className="text-4xl tracking-wider sm:text-6xl md:text-7xl"
+            className="text-3xl tracking-wide sm:text-5xl md:text-6xl"
             style={{
-              fontFamily: "'Gang of Three', fantasy, cursive",
+              fontFamily: "'Dela Gothic One', sans-serif",
               fontWeight: 400,
-              color: "#FFFFFF",
-              textShadow: "0 0 24px rgba(0, 7, 45, 0.9)",
-              lineHeight: 1.2,
+              color: "#C5D9EB",
+              textShadow: "3px 3px 0px #00072D, 0 0 24px rgba(0, 7, 45, 0.9)",
+              lineHeight: 1.25,
             }}
           >
             Thank you for visiting WEMart,
             <br />
-            come back soon!
+            <span style={{ color: "#EFB5D5" }}>come back soon!</span>
           </p>
         </div>
 

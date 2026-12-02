@@ -46,18 +46,12 @@ export const RegisterFormValidator = z.object({
 		z.literal("OTHER", defaultPrettyError),
 		z.literal("PREFERNOTSAY", defaultPrettyError),
 	]),
-	race: z.union([
-		z.literal("American Indian or Alaska Native", defaultPrettyError),
-		z.literal("Asian", defaultPrettyError),
-		z.literal("Black or African American", defaultPrettyError),
-		z.literal("Hispanic or Latino", defaultPrettyError),
-		z.literal("Middle Eastern or North African", defaultPrettyError),
-		z.literal("Native Hawaiian or Other Pacific Islander", defaultPrettyError),
-		z.literal("White", defaultPrettyError),
-		z.literal("Two or More Races", defaultPrettyError),
-		z.literal("Other", defaultPrettyError),
-		z.literal("Prefer Not to Answer", defaultPrettyError),
-	]),
+	race: z
+		.string()
+		.min(1, "Please select a value")
+		.refine((val) => c.registration.raceOptions.includes(val), {
+			message: "Please select a value",
+		}),
 	ethnicity: z.union([
 		z.literal("Hispanic or Latino", defaultPrettyError),
 		z.literal("Not Hispanic or Latino", defaultPrettyError),

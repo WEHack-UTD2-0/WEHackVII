@@ -61,11 +61,10 @@
     font-family: var(--tm-display);
     font-weight: 400;
     font-size: clamp(38px, 5.6vw, 82px);
-    line-height: 1.02;
+    line-height: 1.05;
     letter-spacing: 0.01em;
-    color: var(--tm-pink);
-    /* chunky poster-style offset, like the brand kit inspo */
-    text-shadow: 4px 4px 0 var(--tm-blue);
+    color: #4a3a30;
+    text-shadow: none;
   }
   
   .tm-chip {
@@ -288,7 +287,16 @@
       text-align: center;
       gap: 14px;
     }
-    .tm-title { font-size: clamp(36px, 11vw, 54px); text-shadow: 3px 3px 0 var(--tm-blue); }
+    .tm-title {
+      margin: 0;
+      font-family: 'Gang of Three', fantasy, cursive !important;
+      font-weight: 400 !important;
+      font-size: clamp(38px, 5.6vw, 82px);
+      line-height: 1.05;
+      letter-spacing: 0.01em;
+      color: #4a3a30 !important;
+      text-shadow: none !important;
+    }
     .tm-basket {
       left: 50%;
       bottom: auto;

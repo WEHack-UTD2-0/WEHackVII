@@ -24,6 +24,7 @@ const GACHAPON_DIR = '/img/static/images/sponsors/2026-2027%20WEHack';
 const INK = '#4a3a30';
 const SANS_FONT = "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
 const MONO_FONT = "'IBM Plex Mono', monospace";
+const JAPANESE_DISPLAY_FONT = "'Gang of Three', fantasy, cursive";
 
 const MACHINES: Record<
     Tier,
@@ -213,13 +214,13 @@ const Sponsor: React.FC = () => {
                 </div>
             </div>
 
-            {/* Section Heading matching "Back issues" in Magazines.tsx */}
+            {/* Section Heading in Japanese brush display style ("Gang of Three") */}
             <div className="sponsor-text-container flex flex-col gap-y-4 flex-wrap items-center justify-center mb-16 text-center">
                 <h2
-                    className="wemart-section-heading"
+                    className="sponsor-heading"
                     style={{
                         margin: 0,
-                        fontFamily: "'Yusei Magic', sans-serif",
+                        fontFamily: JAPANESE_DISPLAY_FONT,
                         fontWeight: 400,
                         fontSize: 'clamp(36px, 6.6vw, 112px)',
                         lineHeight: 1.05,

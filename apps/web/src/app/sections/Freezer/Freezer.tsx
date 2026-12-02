@@ -18,7 +18,6 @@ const smooth = (x: number) => {
 
 const INK = "#4a3a30";
 const SANS_FONT = "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
-const YUSEI_FONT = "'Yusei Magic', sans-serif";
 const GANG_OF_THREE_FONT = "'Gang of Three', fantasy, cursive";
 const MONO_FONT = "'IBM Plex Mono', monospace";
 
@@ -58,6 +57,19 @@ function Freezer() {
 
   return (
     <section className="freezer-section" id="Freezer">
+      <style
+        dangerouslySetInnerHTML={{
+          __html: `
+            #Freezer .aisle-icecream-label {
+              color: #FFFDF7 !important;
+              -webkit-text-fill-color: #FFFDF7 !important;
+            }
+            #Freezer h2.wemart-freezer-heading {
+              font-family: 'Gang of Three', fantasy, cursive !important;
+            }
+          `,
+        }}
+      />
       <div
         className="freezer-head"
         style={{
@@ -81,7 +93,6 @@ function Freezer() {
             borderRadius: 8,
             border: `1.8px solid ${INK}`,
             boxShadow: "0 4px 7px rgba(74, 58, 48, .28)",
-            color: INK,
           }}
         >
           <span
@@ -100,24 +111,26 @@ function Freezer() {
             AISLE 02
           </span>
           <span
+            className="aisle-icecream-label"
             style={{
               fontFamily: SANS_FONT,
               fontWeight: 800,
               fontSize: "clamp(16px, 1.6vw, 26px)",
               letterSpacing: "0.03em",
               textTransform: "uppercase",
+              color: "#FFFDF7",
             }}
           >
             ICE CREAM
           </span>
         </div>
 
-        {/* Heading matching "Back issues" font, weight, color, and size */}
+        {/* Heading in Japanese brush display style ("Gang of Three") */}
         <h2
           className="freezer-title wemart-freezer-heading"
           style={{
             margin: 0,
-            fontFamily: YUSEI_FONT,
+            fontFamily: GANG_OF_THREE_FONT,
             fontWeight: 400,
             fontSize: "clamp(36px, 6.6vw, 112px)",
             lineHeight: 1.05,

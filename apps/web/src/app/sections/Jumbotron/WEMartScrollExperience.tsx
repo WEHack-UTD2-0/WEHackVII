@@ -800,8 +800,7 @@ export default function WEMartScrollExperience({
                   style={{
                     width: "100%",
                     margin: 0,
-                    fontFamily:
-                      "'Dela Gothic One', 'Zen Maru Gothic', sans-serif",
+                    fontFamily: "'Dela Gothic One', 'Zen Maru Gothic', sans-serif",
                     color: "#538FDD",
                     fontSize: "23px",
                     lineHeight: 1.15,
@@ -809,11 +808,15 @@ export default function WEMartScrollExperience({
                     textAlign: "center",
                     whiteSpace: "nowrap",
                     textShadow: `
-                      -1.5px -1.5px 0 #FFFDF7,
-                       1.5px -1.5px 0 #FFFDF7,
-                      -1.5px  1.5px 0 #FFFDF7,
-                       1.5px  1.5px 0 #FFFDF7,
-                       3px    3px   0 #EFB5D5
+                      -0.75px -0.75px 0 #FFFDF7,
+                      0.75px -0.75px 0 #FFFDF7,
+                      -0.75px  0.75px 0 #FFFDF7,
+                      0.75px  0.75px 0 #FFFDF7,
+                      0px    -0.75px 0 #FFFDF7,
+                      0px     0.75px 0 #FFFDF7,
+                      -0.75px  0px   0 #FFFDF7,
+                      0.75px  0px   0 #FFFDF7,
+                      2px     2px   0 #EFB5D5
                     `,
                   }}
                 >
@@ -1125,17 +1128,18 @@ export default function WEMartScrollExperience({
           }}
         >
           <p
-            className="text-3xl sm:text-5xl md:text-6xl"
+            className="text-4xl tracking-wider sm:text-6xl md:text-7xl"
             style={{
-              fontFamily: "'Dela Gothic One', 'Zen Maru Gothic', sans-serif",
-              color: "#C5D9EB",
-              textShadow: "3px 3px 0px #538FDD, 0 0 24px rgba(0, 7, 45, 0.9)",
-              lineHeight: 1.25,
+              fontFamily: "'Gang of Three', fantasy, cursive",
+              fontWeight: 400,
+              color: "#FFFFFF",
+              textShadow: "0 0 24px rgba(0, 7, 45, 0.9)",
+              lineHeight: 1.2,
             }}
           >
             Thank you for visiting WEMart,
             <br />
-            <span style={{ color: "#EFB5D5" }}>come back soon!</span>
+            come back soon!
           </p>
         </div>
 

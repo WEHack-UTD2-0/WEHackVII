@@ -7,7 +7,8 @@ import { prefersReducedMotion } from "./frame";
 import { magazines as magData, magazineStand as stand, NEXT_YEAR, photos, unframedCovers, type Lettering } from "./content";
 
 const INK = "#4a3a30";
-const YUSEI = "'Yusei Magic', sans-serif";
+const JAPANESE_DISPLAY_FONT = "'Gang of Three', fantasy, cursive";
+const SANS_FONT = "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
 const MONO = "'IBM Plex Mono', monospace";
 
 // Issue viewer palette, taken from magazine-stand.png
@@ -266,10 +267,10 @@ export default function Magazines() {
 			<div className="mag-intro" style={{ display: "flex", flexDirection: "column", gap: "clamp(16px,2.6vw,40px)" }}>
 				<div style={{ display: "flex", alignItems: "center", gap: "clamp(10px,1vw,16px)", background: "#c5d9eb", padding: "clamp(8px,.9vw,14px) clamp(14px,1.5vw,24px)", borderRadius: 8, border: `1.8px solid ${INK}`, boxShadow: "0 4px 7px rgba(74,58,48,.28)" }}>
 					<span style={{ font: `500 clamp(10px,.85vw,14px) ${MONO}`, background: "#fff", color: "#76aecc", padding: "3px 7px", borderRadius: 3 }}>AISLE 03</span>
-					<span style={{ fontFamily: YUSEI, fontSize: "clamp(16px,1.6vw,26px)" }}>MAGAZINES</span>
+					<span style={{ fontFamily: SANS_FONT, fontWeight: 800, fontSize: "clamp(16px,1.6vw,26px)", letterSpacing: "0.03em", textTransform: "uppercase" }}>MAGAZINES</span>
 				</div>
-				<h2 style={{ margin: 0, fontFamily: YUSEI, fontWeight: 400, fontSize: "clamp(36px,6.6vw,112px)", lineHeight: 1.05 }}>
-					Back issues, <span style={{ whiteSpace: "nowrap" }}>{newest}–{oldest}</span>
+				<h2 style={{ margin: 0, fontFamily: JAPANESE_DISPLAY_FONT, fontWeight: 400, fontSize: "clamp(36px,6.6vw,112px)", lineHeight: 1.05 }}>
+					Back issues, <span style={{ whiteSpace: "nowrap" }}>{newest}<span style={{ fontFamily: SANS_FONT, fontWeight: 700 }}>–</span>{oldest}</span>
 				</h2>
 				<p style={{ margin: 0, fontSize: "clamp(16px,1.5vw,24px)", maxWidth: "32ch", lineHeight: 1.6 }}>
 					Every WEHack theme so far, newest on top. Pick one off the rack and flip through.

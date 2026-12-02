@@ -1,12 +1,9 @@
 import c from "config";
 import RegisterForm from "@/components/registration/RegisterForm";
-import { auth, currentUser } from "@clerk/nextjs";
-import { redirect } from "next/navigation";
-import Link from "next/link";
+import { currentUser } from "@clerk/nextjs";
 import { Redis } from "@upstash/redis";
 import { parseRedisBoolean } from "@/lib/utils/server/redis";
 import { Button } from "@/components/shadcn/ui/button";
-import { getUser } from "db/functions";
 import Image from "next/image";
 
 const redis = new Redis({
@@ -15,14 +12,13 @@ const redis = new Redis({
 });
 
 export default async function Page() {
-	const { userId } = auth();
-	if (!userId) return redirect("/sign-up?redirect_url=/register");
-
-	const user = await currentUser();
-	if (!user) return redirect("/sign-up?redirect_url=/register");
-
-	const registration = await getUser(userId);
-	if (registration) return redirect("/dash");
+	let defaultEmail = "";
+	try {
+		const user = await currentUser();
+		defaultEmail = user?.emailAddresses[0]?.emailAddress || "";
+	} catch {
+		defaultEmail = "";
+	}
 
 	const [defaultRegistrationEnabled]: (string | null)[] = await redis.mget(
 		`${process.env.HK_ENV}_config:registration:registrationEnabled`,
@@ -131,11 +127,7 @@ export default async function Page() {
 						</div>
 
 						<div className="mt-12">
-							<RegisterForm
-								defaultEmail={
-									user.emailAddresses[0]?.emailAddress || ""
-								}
-							/>
+							<RegisterForm defaultEmail={defaultEmail} />
 						</div>
 					</div>
 				</main>
@@ -177,15 +169,6 @@ export default async function Page() {
 						Return Home
 					</Button>
 				</a>
-				<p className="text-center text-sm text-[#C5D9EB]">
-					Already registered?
-					<Link
-						className="pl-1 text-[#EFB5D5] underline hover:text-[#E4DFAA]"
-						href={"/sign-in"}
-					>
-						Sign-in.
-					</Link>
-				</p>
 			</div>
 		</main>
 	);

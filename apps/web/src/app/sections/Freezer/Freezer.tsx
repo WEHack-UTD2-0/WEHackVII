@@ -1,6 +1,12 @@
 "use client";
 import React, { useEffect, useRef } from "react";
+import { Pacifico } from "next/font/google";
 import "./Freezer.css";
+
+const recapScript = Pacifico({
+  subsets: ["latin"],
+  weight: "400",
+});
 
 const IMG = "/img/static/images/freezer";
 
@@ -64,9 +70,6 @@ function Freezer() {
               color: #FFFDF7 !important;
               -webkit-text-fill-color: #FFFDF7 !important;
             }
-            #Freezer h2.wemart-freezer-heading {
-              font-family: 'Gang of Three', fantasy, cursive !important;
-            }
           `,
         }}
       />
@@ -125,12 +128,11 @@ function Freezer() {
           </span>
         </div>
 
-        {/* Heading in Japanese brush display style ("Gang of Three") */}
+        {/* Heading in Pacifico script matching Recap */}
         <h2
-          className="freezer-title wemart-freezer-heading"
+          className={`freezer-title wemart-freezer-heading ${recapScript.className}`}
           style={{
             margin: 0,
-            fontFamily: GANG_OF_THREE_FONT,
             fontWeight: 400,
             fontSize: "clamp(36px, 6.6vw, 112px)",
             lineHeight: 1.05,

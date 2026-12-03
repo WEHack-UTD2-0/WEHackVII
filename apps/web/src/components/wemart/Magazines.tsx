@@ -2,12 +2,17 @@
 
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { Pacifico } from "next/font/google";
 import Photo from "./Photo";
 import { prefersReducedMotion } from "./frame";
 import { magazines as magData, magazineStand as stand, NEXT_YEAR, photos, unframedCovers, type Lettering } from "./content";
 
+const recapScript = Pacifico({
+	subsets: ["latin"],
+	weight: "400",
+});
+
 const INK = "#4a3a30";
-const JAPANESE_DISPLAY_FONT = "'Gang of Three', fantasy, cursive";
 const SANS_FONT = "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
 const MONO = "'IBM Plex Mono', monospace";
 
@@ -269,7 +274,7 @@ export default function Magazines() {
 					<span style={{ font: `500 clamp(10px,.85vw,14px) ${MONO}`, background: "#fff", color: "#76aecc", padding: "3px 7px", borderRadius: 3 }}>AISLE 03</span>
 					<span style={{ fontFamily: SANS_FONT, fontWeight: 800, fontSize: "clamp(16px,1.6vw,26px)", letterSpacing: "0.03em", textTransform: "uppercase" }}>MAGAZINES</span>
 				</div>
-				<h2 style={{ margin: 0, fontFamily: JAPANESE_DISPLAY_FONT, fontWeight: 400, fontSize: "clamp(36px,6.6vw,112px)", lineHeight: 1.05 }}>
+				<h2 className={recapScript.className} style={{ margin: 0, fontWeight: 400, fontSize: "clamp(40px,6.8vw,112px)", lineHeight: 1.05 }}>
 					Back issues, <span style={{ whiteSpace: "nowrap" }}>{newest}<span style={{ fontFamily: SANS_FONT, fontWeight: 700 }}>–</span>{oldest}</span>
 				</h2>
 				<p style={{ margin: 0, fontSize: "clamp(16px,1.5vw,24px)", maxWidth: "32ch", lineHeight: 1.6 }}>

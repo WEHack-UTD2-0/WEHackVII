@@ -1,8 +1,14 @@
 import React from 'react';
+import { Pacifico } from 'next/font/google';
 // @ts-ignore -- CSS side-effect imports are handled by the framework bundler.
 import './Sponsor.css';
 // @ts-ignore -- gachapon styles live in their own file
 import './gachapon.css';
+
+const recapScript = Pacifico({
+    subsets: ['latin'],
+    weight: '400',
+});
 
 type Tier = 'gold' | 'silver' | 'bronze';
 
@@ -24,7 +30,6 @@ const GACHAPON_DIR = '/img/static/images/sponsors/2026-2027%20WEHack';
 const INK = '#4a3a30';
 const SANS_FONT = "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
 const MONO_FONT = "'IBM Plex Mono', monospace";
-const JAPANESE_DISPLAY_FONT = "'Gang of Three', fantasy, cursive";
 
 const MACHINES: Record<
     Tier,
@@ -214,13 +219,12 @@ const Sponsor: React.FC = () => {
                 </div>
             </div>
 
-            {/* Section Heading in Japanese brush display style ("Gang of Three") */}
+            {/* Section Heading in Pacifico script matching Recap */}
             <div className="sponsor-text-container flex flex-col gap-y-4 flex-wrap items-center justify-center mb-16 text-center">
                 <h2
-                    className="sponsor-heading"
+                    className={`sponsor-heading ${recapScript.className}`}
                     style={{
                         margin: 0,
-                        fontFamily: JAPANESE_DISPLAY_FONT,
                         fontWeight: 400,
                         fontSize: 'clamp(36px, 6.6vw, 112px)',
                         lineHeight: 1.05,

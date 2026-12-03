@@ -41,10 +41,9 @@ import {
 } from "@/components/shadcn/ui/popover";
 import { Check, ChevronsUpDown } from "lucide-react";
 import { cn } from "@/lib/utils/client/cn";
-import { useEffect, useCallback, useState } from "react";
+import { useCallback, useState } from "react";
 import { Textarea } from "@/components/shadcn/ui/textarea";
 import { zpostSafe } from "@/lib/utils/client/zfetch";
-import { useAuth } from "@clerk/nextjs";
 import { BasicServerValidator } from "@/validators/shared/basic";
 import { useRouter } from "next/navigation";
 import { FileRejection, useDropzone } from "react-dropzone";
@@ -53,8 +52,10 @@ import CreatingRegistration from "./CreatingRegistration";
 
 import "@uploadthing/react/styles.css";
 import { useUploadThing } from "@/utils/uploadthing";
-import { generateClientDropzoneAccept } from "uploadthing/client";
-import { generatePermittedFileTypes } from "uploadthing/client";
+import {
+	generateClientDropzoneAccept,
+	generatePermittedFileTypes,
+} from "uploadthing/client";
 
 interface RegisterFormProps {
 	defaultEmail: string;
@@ -86,8 +87,6 @@ export default function RegisterForm({ defaultEmail }: RegisterFormProps) {
 	const [resumeFile, setResumeFile] = useState<File | null>(null);
 
 	const { startUpload, routeConfig } = useUploadThing("pdfUploaderPrivate");
-
-	const { isLoaded, userId } = useAuth();
 	const router = useRouter();
 
 	const form = useForm<z.infer<typeof RegisterFormValidator>>({
@@ -143,80 +142,74 @@ export default function RegisterForm({ defaultEmail }: RegisterFormProps) {
 
 	async function onSubmit(data: z.infer<typeof RegisterFormValidator>) {
 		setIsLoading(true);
-		if (!userId || !isLoaded) {
-			setIsLoading(false);
-			return alert(
-				`Auth has not loaded yet. Please try again! If this is a repeating issue, please contact us at ${c.issueEmail}.`,
-			);
-		}
-
-		if (
-			data.hasAcceptedMLHCoC !== true ||
-			data.hasSharedDataWithMLH !== true
-		) {
-			setIsLoading(false);
-			return alert(
-				"You must accept the MLH Code of Conduct and Privacy Policy to continue.",
-			);
-		}
-
-		if (data.hasAcceptedDietaryDisclaimer !== true) {
-			setIsLoading(false);
-			return alert(
-				"You must acknowledge the dietary restrictions disclaimer to continue.",
-			);
-		}
-
-		let resume: string = c.noResumeProvidedURL;
-
-		if (resumeFile) {
-			const uploadResult = await startUpload([resumeFile]);
-
-			if (uploadResult) {
-				const {
-					serverData: { fileUrl },
-				} = uploadResult[0];
-
-				resume = fileUrl;
-
-				const res = await zpostSafe({
-					url: "/api/registration/create",
-					body: { ...data, resume },
-					vRes: BasicServerValidator,
-				});
-
-				if (res.success) {
-					if (res.data.success) {
-						alert(
-							"Registration successfully created! Redirecting to the dashboard.",
-						);
-						router.push("/dash");
-					} else {
-						if (res.data.message == "hackertag_not_unique") {
-							setIsLoading(false);
-							return alert(
-								"The HackerTag you chose has already been taken. Please change it and then resubmit the form.",
-							);
-						}
-						setIsLoading(false);
-						return alert(
-							`Registration not created. Error message: \n\n ${res.data.message} \n\n Please try again. If this is a continuing issue, please reach out to us at ${c.issueEmail}.`,
-						);
-					}
-				} else {
-					setIsLoading(false);
-					alert(
-						`Something went wrong while attempting to register. Please try again. If this is a continuing issue, please reach out to us at ${c.issueEmail}.`,
-					);
-					return console.log(
-						`Received an unexpected response from the server. Please try again. If this is a continuing issue, please reach out to us at ${c.issueEmail}.`,
-					);
-				}
+		try {
+			if (
+				data.hasAcceptedMLHCoC !== true ||
+				data.hasSharedDataWithMLH !== true
+			) {
+				alert(
+					"You must accept the MLH Code of Conduct and Privacy Policy to continue.",
+				);
+				return;
 			}
-		} else {
+
+			if (data.hasAcceptedDietaryDisclaimer !== true) {
+				alert(
+					"You must acknowledge the dietary restrictions disclaimer to continue.",
+				);
+				return;
+			}
+
+			if (!resumeFile) {
+				alert("Please upload a resume");
+				return;
+			}
+
+			const uploadResult = await startUpload([resumeFile]);
+			if (!uploadResult || !uploadResult[0]?.serverData?.fileUrl) {
+				alert(
+					`Resume upload failed. Please try again or contact us at ${c.issueEmail}.`,
+				);
+				return;
+			}
+
+			const resume = uploadResult[0].serverData.fileUrl;
+
+			const res = await zpostSafe({
+				url: "/api/registration/create",
+				body: { ...data, resume },
+				vRes: BasicServerValidator,
+			});
+
+			if (res.success) {
+				if (res.data.success) {
+					alert(
+						"Registration successfully created! Redirecting to the dashboard.",
+					);
+					router.push("/dash");
+					return;
+				}
+				if (res.data.message == "hackertag_not_unique") {
+					alert(
+						"The HackerTag you chose has already been taken. Please change it and then resubmit the form.",
+					);
+					return;
+				}
+				alert(
+					`Registration not created. Error message: \n\n ${res.data.message} \n\n Please try again. If this is a continuing issue, please reach out to us at ${c.issueEmail}.`,
+				);
+			} else {
+				alert(
+					`Something went wrong while attempting to register. Please try again. If this is a continuing issue, please reach out to us at ${c.issueEmail}.`,
+				);
+			}
+		} catch (err) {
+			console.error("Registration submit error:", err);
+			alert(
+				`An unexpected error occurred while submitting. Please try again or contact us at ${c.issueEmail}.`,
+			);
+		} finally {
 			setIsLoading(false);
-			alert(`Please upload a resume`);
-			return console.log(`User has not uploaded a resume`);
 		}
 	}
 
@@ -1948,8 +1941,8 @@ export default function RegisterForm({ defaultEmail }: RegisterFormProps) {
 						</Button>
 						{hasErrors && (
 							<p className="mt-3 font-ibm-plex-mono text-sm font-semibold text-[#EFB5D5]">
-								Something doesn't look right. Please check your
-								inputs above.
+								Something doesn&apos;t look right. Please check
+								your inputs above.
 							</p>
 						)}
 					</div>

@@ -1,6 +1,7 @@
 import c from "config";
 import RegisterForm from "@/components/registration/RegisterForm";
 import { currentUser } from "@clerk/nextjs";
+import { redirect } from "next/navigation";
 import { Redis } from "@upstash/redis";
 import { parseRedisBoolean } from "@/lib/utils/server/redis";
 import { Button } from "@/components/shadcn/ui/button";
@@ -12,13 +13,18 @@ const redis = new Redis({
 });
 
 export default async function Page() {
-	let defaultEmail = "";
+	let user = null;
 	try {
-		const user = await currentUser();
-		defaultEmail = user?.emailAddresses[0]?.emailAddress || "";
+		user = await currentUser();
 	} catch {
-		defaultEmail = "";
+		user = null;
 	}
+
+	if (!user) {
+		redirect("/sign-in?redirect_url=%2Fregister");
+	}
+
+	const defaultEmail = user.emailAddresses[0]?.emailAddress || "";
 
 	const [defaultRegistrationEnabled]: (string | null)[] = await redis.mget(
 		`${process.env.HK_ENV}_config:registration:registrationEnabled`,

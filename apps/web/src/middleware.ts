@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 import { publicRoutes } from "config";
 
 export default authMiddleware({
-	publicRoutes: [...publicRoutes, "/register", "/api/registration/create"],
+	publicRoutes: [...publicRoutes, "/api/registration/create"],
 	beforeAuth: (req) => {
 		console.log(`Incoming request: ${req.method} ${req.nextUrl.pathname}`);
 		if (publicRoutes.includes(req.nextUrl.pathname)) {

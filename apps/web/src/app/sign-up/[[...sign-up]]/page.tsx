@@ -11,21 +11,14 @@ const redis = new Redis({
 });
 
 export default async function Page() {
-	const [defaultRegistrationEnabled, defaultSecretRegistrationEnabled]: (
-		| string
-		| null
-	)[] = await redis.mget(
+	const [defaultRegistrationEnabled]: (string | null)[] = await redis.mget(
 		`${process.env.HK_ENV}_config:registration:registrationEnabled`,
-		`${process.env.HK_ENV}_config:registration:secretRegistrationEnabled`,
 	);
 
 	if (parseRedisBoolean(defaultRegistrationEnabled, true) === true) {
 		return (
-			<main className="flex min-h-screen items-center justify-center">
-				<SignUp
-					afterSignUpUrl={"/register"}
-					afterSignInUrl={"/dash/"}
-				/>
+			<main className="flex min-h-screen items-center justify-center bg-[#00072D]">
+				<SignUp afterSignUpUrl={"/register"} />
 			</main>
 		);
 	}
@@ -40,19 +33,11 @@ export default async function Page() {
 			<div className="relative z-10 flex h-auto w-full max-w-[550px] flex-col items-center justify-center gap-y-4 rounded-xl bg-white px-5 py-8 backdrop-blur transition dark:bg-white/[0.08]">
 				<h2 className="w-full text-center text-2xl font-black text-background">
 					Registration is Currently Closed
-					{/* More Information Is Coming Soon! */}
 				</h2>
 				<p className="text-center text-xl font-bold text-background">
 					If you have any questions or concerns, feel free to reach
 					out to us at {c.issueEmail}!
-					{/* More information about WEHack 2027 will come out soon. In the meantime, fill out our interest form to get updates from us. */}
 				</p>
-				{/* Interest form button here */}
-				{/* <Link href="https://events.mlh.io/events/12674-wehack-2027" target="_blank">
-					<Button className="bg-[#D09C51] hover:bg-[#CCBA97]">
-						Interest Form!
-					</Button>
-				</Link> */}
 				<Link href={"/"}>
 					<Button className="bg-[#D09C51] hover:bg-[#CCBA97]">
 						Return Home

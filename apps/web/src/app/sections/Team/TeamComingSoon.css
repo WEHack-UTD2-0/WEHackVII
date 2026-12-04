@@ -7,6 +7,13 @@
    .tcs-section {
     height: 260vh; /* shorter scroll than the full team section */
   }
+
+  .tcs-section .tm-title {
+    font-family: var(--font-dela-gothic-one), "Dela Gothic One", sans-serif !important;
+    font-weight: 400 !important;
+    font-size: clamp(30px, 5.2vw, 84px);
+    line-height: 1.08;
+  }
   
   /* ---------- coming-soon note (left column) ---------- */
   .tcs-soon {

@@ -14,7 +14,8 @@
 }
 
 .Sponsor-title {
-    font-family: var(--font-dela-gothic), sans-serif;
+    font-family: 'Pacifico', cursive;
+    font-weight: 400;
     color: #538FDD;
     text-shadow:
         -2px -2px 0 #FFFDF7,
@@ -91,9 +92,9 @@
     filter: brightness(1.2);
 }
 
-/* NEW Heading text */
+/* NEW Heading text — inherits Pacifico from Sponsor.tsx */
 .sponsor-text-container .sponsor-heading {
-    font-family: var(--font-dela-gothic), 'Dela Gothic One', sans-serif;
+    font-weight: 400;
 }
 
 /* NEW Subheading text */

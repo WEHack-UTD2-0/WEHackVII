@@ -1,7 +1,14 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { Dela_Gothic_One } from "next/font/google";
 import "./Jumbotron.css";
+
+const delaGothicOne = Dela_Gothic_One({
+  subsets: ["latin"],
+  weight: "400",
+  display: "swap",
+});
 
 const clamp01 = (val: number) => Math.min(1, Math.max(0, val));
 const easeInOut = (t: number) =>
@@ -42,7 +49,7 @@ function getCountdownDigits(nowMs: number) {
     h1: Math.floor(hours / 10),
     h2: hours % 10,
     m1: Math.floor(mins / 10),
-    m2: mins % 10,
+    m2: mins % 60,
   };
 }
 
@@ -800,10 +807,11 @@ export default function WEMartScrollExperience({
                   style={{
                     width: "100%",
                     margin: 0,
-                    fontFamily: "'Dela Gothic One', 'Zen Maru Gothic', sans-serif",
+                    fontFamily: delaGothicOne.style.fontFamily,
+                    fontWeight: 400,
                     color: "#538FDD",
-                    fontSize: "23px",
-                    lineHeight: 1.15,
+                    fontSize: "20px",
+                    lineHeight: 1.35,
                     letterSpacing: "0.02em",
                     textAlign: "center",
                     whiteSpace: "nowrap",
@@ -1069,7 +1077,8 @@ export default function WEMartScrollExperience({
             <h1
               className="my-1 text-4xl tracking-wider sm:text-6xl md:text-7xl lg:text-8xl"
               style={{
-                fontFamily: "'Gang of Three', fantasy, cursive",
+                fontFamily: delaGothicOne.style.fontFamily,
+                fontWeight: 400,
                 color: "#0A2259",
                 textShadow: `
                   -2px -2px 0 #FFFFFF,
@@ -1090,9 +1099,9 @@ export default function WEMartScrollExperience({
             <h2
               className="mt-1 text-xl tracking-wider sm:text-2xl md:text-3xl lg:text-4xl"
               style={{
-                fontFamily: "'Gang of Three', fantasy, cursive",
+                fontFamily: delaGothicOne.style.fontFamily,
+                fontWeight: 400,
                 color: "#538FDD",
-                fontWeight: 500,
                 textShadow: `
                   -1px -1px 0 #FFFFFF,
                   1px -1px 0 #FFFFFF,

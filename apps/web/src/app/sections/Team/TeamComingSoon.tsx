@@ -2,14 +2,14 @@
 import React, { useEffect, useRef, useState } from "react";
 import "./Team.css"; // shared look: heading, chip, basket, receipt
 import "./TeamComingSoon.css";
-import { delaGothicOne, ibmPlexMono, zenMaruGothic, gangOfThree } from "./fonts";
+import { delaGothicOne, ibmPlexMono, zenMaruGothic } from "./fonts";
 
 /* ------------------------------------------------------------------
- * "Meet the staff!" — COMING SOON placeholder
- * Same heading + basket as the real Team section, but the basket holds a
- * COMING SOON receipt and the four WEHack mascots until team photos are ready.
- * To switch back later: in app/page.tsx use <Team /> instead of <TeamComingSoon />.
- * ------------------------------------------------------------------ */
+- "Meet the staff!" — COMING SOON placeholder
+- Same heading + basket as the real Team section, but the basket holds a
+- COMING SOON receipt and the four WEHack mascots until team photos are ready.
+- To switch back later: in app/page.tsx use <Team /> instead of <TeamComingSoon />.
+- ------------------------------------------------------------------ */
 
 const ASSET = "/img/static/images/team";
 const BASKET = `${ASSET}/basket-fullteam.png`;
@@ -149,15 +149,15 @@ const TeamComingSoon: React.FC = () => {
     <section
       id="teams"
       ref={sectionRef}
-      className={`tm-section tcs-section ${delaGothicOne.variable} ${ibmPlexMono.variable} ${zenMaruGothic.variable} ${gangOfThree.variable}`}
+      className={`tm-section tcs-section ${delaGothicOne.variable} ${ibmPlexMono.variable} ${zenMaruGothic.variable}`}
     >
       <div className="tm-sticky">
         {/* Left column: heading, chip, coming-soon note */}
         <div className="tm-copy">
-          <h2 className="tm-title">
+          <h2 className={`tm-title ${delaGothicOne.className}`}>
             Meet the
             <br />
-            staff!
+            Staff
           </h2>
           <div className="tm-chip">
             <span className="tm-chip-tag">BASKET</span>

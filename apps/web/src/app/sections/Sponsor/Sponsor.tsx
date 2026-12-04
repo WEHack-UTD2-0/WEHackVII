@@ -1,13 +1,14 @@
 import React from 'react';
-import { Pacifico } from 'next/font/google';
+import { Dela_Gothic_One } from 'next/font/google';
 // @ts-ignore -- CSS side-effect imports are handled by the framework bundler.
 import './Sponsor.css';
 // @ts-ignore -- gachapon styles live in their own file
 import './gachapon.css';
 
-const recapScript = Pacifico({
+const delaGothicOne = Dela_Gothic_One({
     subsets: ['latin'],
     weight: '400',
+    display: 'swap',
 });
 
 type Tier = 'gold' | 'silver' | 'bronze';
@@ -219,15 +220,15 @@ const Sponsor: React.FC = () => {
                 </div>
             </div>
 
-            {/* Section Heading in Pacifico script matching Recap */}
+            {/* Section Heading in Dela Gothic One */}
             <div className="sponsor-text-container flex flex-col gap-y-4 flex-wrap items-center justify-center mb-16 text-center">
                 <h2
-                    className={`sponsor-heading ${recapScript.className}`}
+                    className={`sponsor-heading ${delaGothicOne.className}`}
                     style={{
                         margin: 0,
                         fontWeight: 400,
-                        fontSize: 'clamp(36px, 6.6vw, 112px)',
-                        lineHeight: 1.05,
+                        fontSize: 'clamp(30px, 5.2vw, 84px)',
+                        lineHeight: 1.08,
                         color: INK,
                         textShadow: 'none',
                     }}

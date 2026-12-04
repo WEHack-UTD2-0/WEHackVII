@@ -1,11 +1,12 @@
 "use client";
 import React, { useEffect, useRef } from "react";
-import { Pacifico } from "next/font/google";
+import { Dela_Gothic_One } from "next/font/google";
 import "./Freezer.css";
 
-const recapScript = Pacifico({
+const delaGothicOne = Dela_Gothic_One({
   subsets: ["latin"],
   weight: "400",
+  display: "swap",
 });
 
 const IMG = "/img/static/images/freezer";
@@ -128,14 +129,14 @@ function Freezer() {
           </span>
         </div>
 
-        {/* Heading in Pacifico script matching Recap */}
+        {/* Heading in Dela Gothic One */}
         <h2
-          className={`freezer-title wemart-freezer-heading ${recapScript.className}`}
+          className={`freezer-title wemart-freezer-heading ${delaGothicOne.className}`}
           style={{
             margin: 0,
             fontWeight: 400,
-            fontSize: "clamp(36px, 6.6vw, 112px)",
-            lineHeight: 1.05,
+            fontSize: "clamp(30px, 5.2vw, 84px)",
+            lineHeight: 1.08,
             color: INK,
           }}
         >

@@ -1,10 +1,11 @@
 import React from "react";
-import { Pacifico } from "next/font/google";
+import { Dela_Gothic_One } from "next/font/google";
 import "./Livestream.css";
 
-const recapCursive = Pacifico({
+const delaGothicOne = Dela_Gothic_One({
   subsets: ["latin"],
   weight: "400",
+  display: "swap",
 });
 
 function LiveStream() {
@@ -56,7 +57,7 @@ function LiveStream() {
         <div className="checkout">
           <div className="checkout-tv">
             <span
-              className={`recap-sign ${recapCursive.className}`}
+              className={`recap-sign ${delaGothicOne.className}`}
               style={{ fontWeight: 400 }}
             >
               Recap

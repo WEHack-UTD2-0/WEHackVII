@@ -274,7 +274,8 @@
        box-sizing: border-box;
    }
    .wemart-embed h2 {
-       font-family: "Yusei Magic", sans-serif;
+       font-family: "Dela Gothic One", sans-serif;
+       font-weight: 400;
    }
    .wemart-embed p {
        font-family: inherit;
@@ -296,6 +297,12 @@
        align-items: flex-start;
        text-align: left;
        max-width: 700px;
+   }
+   .mag-layout .mag-intro h2 {
+       font-family: "Dela Gothic One", sans-serif;
+       font-weight: 400;
+       font-size: clamp(30px, 5.2vw, 84px);
+       line-height: 1.08;
    }
    .mag-layout .mag-stand {
        flex: none;

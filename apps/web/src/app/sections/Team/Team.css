@@ -1,9 +1,6 @@
 /* ============================================================
    Team section — "Meet the staff!" basket of receipts
    Styled with the WEmart brand kit.
-
-   "Meet the staff!" uses Gang of Three, loaded from ./GangOfThree.ttf
-   in fonts.ts.
    ============================================================ */
 
    .tm-section {
@@ -17,10 +14,10 @@
     --tm-plum: #8B4560; /* matches the bunny cursor outline */
   
     /* brand kit type */
-    --tm-display: var(--font-gang-of-three, 'Gang of Three'), fantasy, cursive;
-    --tm-title: var(--font-dela-gothic-one, 'Dela Gothic One'), 'Zen Maru Gothic', system-ui, sans-serif;
-    --tm-maru: var(--font-zen-maru-gothic, 'Zen Maru Gothic'), system-ui, sans-serif;
-    --tm-mono: var(--font-ibm-plex-mono, 'IBM Plex Mono'), ui-monospace, monospace;
+    --tm-display: var(--font-pacifico, "Pacifico"), cursive;
+    --tm-title: var(--font-dela-gothic-one, "Dela Gothic One"), "Zen Maru Gothic", system-ui, sans-serif;
+    --tm-maru: var(--font-zen-maru-gothic, "Zen Maru Gothic"), system-ui, sans-serif;
+    --tm-mono: var(--font-ibm-plex-mono, "IBM Plex Mono"), ui-monospace, monospace;
   
     position: relative;
     height: 340vh; /* scroll distance that drives the drop animation */
@@ -60,7 +57,7 @@
     margin: 0;
     font-family: var(--tm-display);
     font-weight: 400;
-    font-size: clamp(38px, 5.6vw, 82px);
+    font-size: clamp(36px, 6.6vw, 112px);
     line-height: 1.05;
     letter-spacing: 0.01em;
     color: #4a3a30;
@@ -289,9 +286,9 @@
     }
     .tm-title {
       margin: 0;
-      font-family: 'Gang of Three', fantasy, cursive !important;
+      font-family: var(--tm-display) !important;
       font-weight: 400 !important;
-      font-size: clamp(38px, 5.6vw, 82px);
+      font-size: clamp(36px, 6.6vw, 112px);
       line-height: 1.05;
       letter-spacing: 0.01em;
       color: #4a3a30 !important;

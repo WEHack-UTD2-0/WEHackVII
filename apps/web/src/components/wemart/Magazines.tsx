@@ -2,14 +2,15 @@
 
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Pacifico } from "next/font/google";
+import { Dela_Gothic_One } from "next/font/google";
 import Photo from "./Photo";
 import { prefersReducedMotion } from "./frame";
 import { magazines as magData, magazineStand as stand, NEXT_YEAR, photos, unframedCovers, type Lettering } from "./content";
 
-const recapScript = Pacifico({
+const delaGothicOne = Dela_Gothic_One({
 	subsets: ["latin"],
 	weight: "400",
+	display: "swap",
 });
 
 const INK = "#4a3a30";
@@ -274,8 +275,17 @@ export default function Magazines() {
 					<span style={{ font: `500 clamp(10px,.85vw,14px) ${MONO}`, background: "#fff", color: "#76aecc", padding: "3px 7px", borderRadius: 3 }}>AISLE 03</span>
 					<span style={{ fontFamily: SANS_FONT, fontWeight: 800, fontSize: "clamp(16px,1.6vw,26px)", letterSpacing: "0.03em", textTransform: "uppercase" }}>MAGAZINES</span>
 				</div>
-				<h2 className={recapScript.className} style={{ margin: 0, fontWeight: 400, fontSize: "clamp(40px,6.8vw,112px)", lineHeight: 1.05 }}>
-					Back issues, <span style={{ whiteSpace: "nowrap" }}>{newest}<span style={{ fontFamily: SANS_FONT, fontWeight: 700 }}>–</span>{oldest}</span>
+				<h2
+					className={delaGothicOne.className}
+					style={{
+						margin: 0,
+						fontWeight: 400,
+						fontSize: "clamp(30px, 5.2vw, 84px)",
+						lineHeight: 1.08,
+						color: INK,
+					}}
+				>
+					Back Issues, <span style={{ whiteSpace: "nowrap" }}>{newest}<span style={{ fontFamily: SANS_FONT, fontWeight: 700 }}>–</span>{oldest}</span>
 				</h2>
 				<p style={{ margin: 0, fontSize: "clamp(16px,1.5vw,24px)", maxWidth: "32ch", lineHeight: 1.6 }}>
 					Every WEHack theme so far, newest on top. Pick one off the rack and flip through.

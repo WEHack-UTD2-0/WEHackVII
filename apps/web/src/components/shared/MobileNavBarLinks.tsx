@@ -4,62 +4,60 @@ import {
 	DropdownMenuSeparator,
 } from "@/components/shadcn/ui/dropdown-menu";
 import Link from "next/link";
-import NavBarLinksGrouper from "./NavBarLinksGrouper";
+import { currentUser } from "@clerk/nextjs";
+import { getUser } from "db/functions";
+
+const NAV_LINKS = [
+	{ name: "Sponsors", href: "/#Sponsor" },
+	{ name: "FAQ", href: "/#FAQ" },
+	{ name: "MLH Conduct", href: "http://hackp.ac/coc", external: true },
+];
 
 export default async function MobileNavBarLinks() {
-	const navLinks = await getAllNavItems();
+	await getAllNavItems();
+	const user = await currentUser();
+	const registrationIsComplete =
+		user != null && (await getUser(user.id)) != undefined;
 
 	return (
 		<div className="cursor-pointer lg:hidden">
-			{/* {navLinks.items.map((nav, key) => {
-				return (
-					<div key={nav.name}>
-						{nav.enabled ? (
-							<Link href={nav.url}>
-								<DropdownMenuItem>{nav.name}</DropdownMenuItem>
-							</Link>
-						) : null}
-					</div>
-				);
-			})} */}
-			<DropdownMenuSeparator></DropdownMenuSeparator>
-			<DropdownMenuItem className="cursor-pointer">
-							<Link href={`/#about-wehack`} className="w-full h-full block">
-								About
-							</Link>
-						</DropdownMenuItem>
+			<DropdownMenuSeparator />
 
-						<DropdownMenuItem className="cursor-pointer">
-							<Link href={`/#Testimonials`} className="w-full h-full block">
-								Testimonials
-							</Link>
-						</DropdownMenuItem>
-
-						<DropdownMenuItem className="cursor-pointer">
-							<Link href={`/#Sponsors`} className="w-full h-full block">
-								Sponsors
-							</Link>
-						</DropdownMenuItem>
-
-						<DropdownMenuItem className="cursor-pointer">
-							<Link href={`/#FAQ`} className="w-full h-full block">
-								FAQ
-							</Link>
-						</DropdownMenuItem>
-
-						{/* <DropdownMenuItem className="cursor-pointer">
-							<Link href={`/#Team`} className="w-full h-full block">
-								Meet the Team
-							</Link>
-						</DropdownMenuItem> */}
-						
-						<Link href={`http://hackp.ac/coc`} target="_blank">
-							<DropdownMenuItem className="cursor-pointer">
-								MLH Conduct
-							</DropdownMenuItem>
+			{NAV_LINKS.map((link) => (
+				<DropdownMenuItem key={link.name} asChild className="cursor-pointer">
+					{link.external ? (
+						<a
+							href={link.href}
+							target="_blank"
+							rel="noopener noreferrer"
+							className="block h-full w-full"
+						>
+							{link.name}
+						</a>
+					) : (
+						<Link href={link.href} className="block h-full w-full">
+							{link.name}
 						</Link>
-			
-			
+					)}
+				</DropdownMenuItem>
+			))}
+
+			<DropdownMenuSeparator />
+
+			<DropdownMenuItem asChild className="cursor-pointer font-semibold">
+				{user ? (
+					<Link
+						href={registrationIsComplete ? "/dash" : "/register"}
+						className="block h-full w-full"
+					>
+						{registrationIsComplete ? "Dashboard" : "Complete Registration"}
+					</Link>
+				) : (
+					<Link href="/register" className="block h-full w-full">
+						Register
+					</Link>
+				)}
+			</DropdownMenuItem>
 		</div>
 	);
 }

@@ -16,83 +16,57 @@ import {
 import { Button } from "@/components/shadcn/ui/button";
 import { auth, SignOutButton } from "@clerk/nextjs";
 import Link from "next/link";
-import { DropdownSwitcher } from "@/components/shared/ThemeSwitcher";
 import DefaultDropdownTrigger from "../dash/shared/DefaultDropDownTrigger";
 import MobileNavBarLinks from "./MobileNavBarLinks";
 import { getUser } from "db/functions";
 import { clientLogOut } from "@/lib/utils/server/user";
-import { useRouter } from "next/router";
-import NavBarLinksGrouper from "./NavBarLinksGrouper";
-
 
 export default async function ProfileButton() {
 	const clerkUser = await auth();
 	const { userId } = clerkUser;
 
-	// This is our default component if there is no user data
 	if (!userId) {
 		return (
-			
 			<DropdownMenu modal={false}>
-				{/* <Link href={"/sign-in"} className="md:hidden">
-					<Button className="primary-btn text-[12px] w-full bg-[#A6CDC4] px-2 py-1 text-[#282738] hover:bg-[#6e8d85]">
-						Sign In
-					</Button>
-				</Link>
-				<Link href={"/register"} className="md:hidden">
-					<Button className="primary-btn text-[12px] w-full bg-[#A6CDC4] px-2 text-[#282738] hover:bg-[#6e8d85]">
-						Register
-					</Button>
-				</Link> */}
 				<DropdownMenuTrigger
 					asChild
 					className="border-transparent bg-transparent hover:border-transparent hover:bg-transparent"
 				>
 					<Button className="relative rounded-full border-transparent bg-transparent hover:bg-transparent">
 						<DefaultDropdownTrigger />
-					</Button>	
+					</Button>
 				</DropdownMenuTrigger>
-				
+
 				<DropdownMenuContent
-					className="mt-2 w-32 bg-[rgb(247,240,232)] sm:w-40 lg:w-52"
+					className="mt-2 w-44 border-[1.5px] border-[#538FDD] bg-[#FFFDF7] text-[#00072D] shadow-[3px_3px_0px_#538FDD] sm:w-48 lg:w-52"
 					align="end"
 					forceMount
 				>
-					
 					<DropdownMenuGroup>
-						<Link href={`/sign-in`}>
-							<DropdownMenuItem className="cursor-pointer">
-								Sign In
-							</DropdownMenuItem>
-						</Link>
-						<Link href={`/register`}>
-							<DropdownMenuItem className="cursor-pointer">
-								Register
-							</DropdownMenuItem>
-						</Link>
-						
-						<MobileNavBarLinks/>
+						<DropdownMenuItem asChild className="cursor-pointer font-semibold">
+							<Link href="/sign-in">Sign In</Link>
+						</DropdownMenuItem>
+						<DropdownMenuItem asChild className="cursor-pointer font-semibold">
+							<Link href="/register">Register</Link>
+						</DropdownMenuItem>
 
-						<DropdownMenuSeparator className="bg-[rgb(228,228,231)]" />
-						{/* <DropdownSwitcher /> */}
-						<Link href={`/bug-report`}>
-							<DropdownMenuItem className="cursor-pointer">
-								Report a Bug
-							</DropdownMenuItem>
-						</Link>
+						<MobileNavBarLinks />
+
+						<DropdownMenuSeparator className="bg-[#538FDD]/25" />
+						<DropdownMenuItem asChild className="cursor-pointer">
+							<Link href="/bug-report">Report a Bug</Link>
+						</DropdownMenuItem>
 					</DropdownMenuGroup>
 				</DropdownMenuContent>
 			</DropdownMenu>
 		);
 	}
 
-	// Make request with the clerk data that we may or may not have
 	const user = await getUser(userId);
 
-	// If we do not have a fully fledged user, encourage them to complete registration
 	if (!user) {
 		return (
-			<DropdownMenu>
+			<DropdownMenu modal={false}>
 				<DropdownMenuTrigger
 					asChild
 					className="border-transparent bg-transparent hover:border-transparent hover:bg-transparent"
@@ -102,27 +76,23 @@ export default async function ProfileButton() {
 					</Button>
 				</DropdownMenuTrigger>
 				<DropdownMenuContent
-					className="mt-2 w-32 bg-[rgb(247,240,232)] sm:w-40 lg:w-52"
+					className="mt-2 w-48 border-[1.5px] border-[#538FDD] bg-[#FFFDF7] text-[#00072D] shadow-[3px_3px_0px_#538FDD] sm:w-52"
 					align="end"
 					forceMount
 				>
 					<DropdownMenuGroup>
-						<Link href={`/register`}>
-							<DropdownMenuItem className="cursor-pointer">
-								Complete Registration
-							</DropdownMenuItem>
-						</Link>
+						<DropdownMenuItem asChild className="cursor-pointer font-semibold">
+							<Link href="/register">Complete Registration</Link>
+						</DropdownMenuItem>
 						<MobileNavBarLinks />
-						<Link href={`/bug-report`}>
-							<DropdownMenuItem className="cursor-pointer">
-								Report a Bug
-							</DropdownMenuItem>
-						</Link>
+						<DropdownMenuSeparator className="bg-[#538FDD]/25" />
+						<DropdownMenuItem asChild className="cursor-pointer">
+							<Link href="/bug-report">Report a Bug</Link>
+						</DropdownMenuItem>
 					</DropdownMenuGroup>
-					<DropdownMenuSeparator className="bg-[rgb(228,228,231)]" />
-					{/* <DropdownSwitcher /> */}
+					<DropdownMenuSeparator className="bg-[#538FDD]/25" />
 					<SignOutButton signOutCallback={clientLogOut}>
-						<DropdownMenuItem className="cursor-pointer hover:!bg-destructive">
+						<DropdownMenuItem className="cursor-pointer text-red-600 hover:!bg-destructive hover:text-white">
 							Sign out
 						</DropdownMenuItem>
 					</SignOutButton>
@@ -131,100 +101,84 @@ export default async function ProfileButton() {
 		);
 	}
 
-	// Returns only if there is a full user
 	return (
-		<DropdownMenu>
+		<DropdownMenu modal={false}>
 			<DropdownMenuTrigger asChild>
 				<Button
 					variant="ghost"
-					className="relative h-8 w-8 rounded-full"
+					className="relative h-8 w-8 rounded-full border-[1.5px] border-[#00072D] p-0"
 				>
 					<Avatar className="h-8 w-8">
-						<AvatarImage src={user.profilePhoto} alt="@shadcn" />
-						<AvatarFallback>
+						<AvatarImage src={user.profilePhoto} alt={user.firstName} />
+						<AvatarFallback className="bg-[#C5D9EB] font-bold text-[#00072D]">
 							{user.firstName.charAt(0) + user.lastName.charAt(0)}
 						</AvatarFallback>
 					</Avatar>
 				</Button>
 			</DropdownMenuTrigger>
 			<DropdownMenuContent
-				className="mt-2 w-32 sm:w-40 lg:w-52"
+				className="mt-2 w-48 border-[1.5px] border-[#538FDD] bg-[#FFFDF7] text-[#00072D] shadow-[3px_3px_0px_#538FDD] sm:w-52"
 				align="end"
 				forceMount
 			>
-				<DropdownMenuLabel className="font-normal break-words break-all">
+				<DropdownMenuLabel className="break-words font-normal">
 					<div className="flex flex-col space-y-1">
-						<p className="text-xl font-medium leading-none">{`${user.firstName} ${user.lastName}`}</p>
-						<p className="text-xl flex flex-row leading-none text-border">
+						<p className="text-base font-bold leading-none text-[#00072D]">{`${user.firstName} ${user.lastName}`}</p>
+						<p className="text-xs font-medium leading-none text-[#538FDD]">
 							@{user.hackerTag}
 						</p>
 					</div>
 				</DropdownMenuLabel>
-				<DropdownMenuSeparator className="bg-[rgb(228,228,231)]" />
+				<DropdownMenuSeparator className="bg-[#538FDD]/25" />
 				<DropdownMenuGroup>
-					<Link href={`/`}>
-						<DropdownMenuItem className="cursor-pointer">
-							Home
-						</DropdownMenuItem>
-					</Link>
-					<Link href={`/rsvp`}>
-						<DropdownMenuItem className="cursor-pointer">
-							RSVP
-						</DropdownMenuItem>
-					</Link>
-					<Link href={`/dash`}>
-						<DropdownMenuItem className="cursor-pointer">
-							Dashboard
-						</DropdownMenuItem>
-					</Link>
-					<Link href={`/@${user.hackerTag}`}>
-						<DropdownMenuItem className="cursor-pointer">
-							Profile
-						</DropdownMenuItem>
-					</Link>
-					<Link href={`/dash/pass`}>
-						<DropdownMenuItem className="cursor-pointer">
-							Event Pass
-						</DropdownMenuItem>
-					</Link>
-					<Link href={c.links.discord} target="_blank">
-						<DropdownMenuItem className="cursor-pointer">
+					<DropdownMenuItem asChild className="cursor-pointer">
+						<Link href="/">Home</Link>
+					</DropdownMenuItem>
+					<DropdownMenuItem asChild className="cursor-pointer">
+						<Link href="/rsvp">RSVP</Link>
+					</DropdownMenuItem>
+					<DropdownMenuItem asChild className="cursor-pointer font-semibold">
+						<Link href="/dash">Dashboard</Link>
+					</DropdownMenuItem>
+					<DropdownMenuItem asChild className="cursor-pointer">
+						<Link href={`/@${user.hackerTag}`}>Profile</Link>
+					</DropdownMenuItem>
+					<DropdownMenuItem asChild className="cursor-pointer">
+						<Link href="/dash/pass">Event Pass</Link>
+					</DropdownMenuItem>
+					<DropdownMenuItem asChild className="cursor-pointer">
+						<a href={c.links.discord} target="_blank" rel="noopener noreferrer">
 							Discord
-						</DropdownMenuItem>
-					</Link>
-					<Link href={c.links.guide} target="_blank">
-						<DropdownMenuItem className="cursor-pointer">
+						</a>
+					</DropdownMenuItem>
+					<DropdownMenuItem asChild className="cursor-pointer">
+						<a href={c.links.guide} target="_blank" rel="noopener noreferrer">
 							Hacker Pack
-						</DropdownMenuItem>
-					</Link>
-					{/* <MobileNavBarLinks /> */}
-					<DropdownMenuSeparator className="bg-[rgb(228,228,231)]" />
-					{["admin", "super_admin", "volunteer"].includes(
-						user.role,
-					) && (
-						<Link href={`/admin`}>
-							<DropdownMenuItem className="cursor-pointer text-background">
-								Admin
+						</a>
+					</DropdownMenuItem>
+
+					{["admin", "super_admin", "volunteer"].includes(user.role) && (
+						<>
+							<DropdownMenuSeparator className="bg-[#538FDD]/25" />
+							<DropdownMenuItem asChild className="cursor-pointer font-semibold text-[#538FDD]">
+								<Link href="/admin">Admin</Link>
 							</DropdownMenuItem>
-						</Link>
+						</>
 					)}
+
 					<MobileNavBarLinks />
-					<DropdownMenuSeparator className="bg-[rgb(228,228,231)] dark:bg-[rgb(39,39,42)]" />
-					<Link href={`/bug-report`}>
-						<DropdownMenuItem className="cursor-pointer">
-							Report a Bug
-						</DropdownMenuItem>
-					</Link>
-					<Link href={"/settings"}>
-						<DropdownMenuItem className="cursor-pointer">
-							Settings
-						</DropdownMenuItem>
-					</Link>
+
+					<DropdownMenuSeparator className="bg-[#538FDD]/25" />
+					<DropdownMenuItem asChild className="cursor-pointer">
+						<Link href="/bug-report">Report a Bug</Link>
+					</DropdownMenuItem>
+					<DropdownMenuItem asChild className="cursor-pointer">
+						<Link href="/settings">Settings</Link>
+					</DropdownMenuItem>
 				</DropdownMenuGroup>
-				<DropdownMenuSeparator className="bg-[rgb(228,228,231)]" />
-				{/* <DropdownSwitcher /> */}
+				<DropdownMenuSeparator className="bg-[#538FDD]/25" />
 				<SignOutButton signOutCallback={clientLogOut}>
-					<DropdownMenuItem className="cursor-pointer text-red-500 hover:!bg-destructive hover:text-muted">
+					<DropdownMenuItem className="cursor-pointer text-red-600 hover:!bg-destructive hover:text-white">
 						Sign out
 					</DropdownMenuItem>
 				</SignOutButton>

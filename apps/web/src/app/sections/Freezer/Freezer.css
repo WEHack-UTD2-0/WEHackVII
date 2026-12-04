@@ -162,3 +162,23 @@
   @media (prefers-reduced-motion: reduce) {
     .freezer-lid { transition: none; }
   }
+
+  @media (max-width: 767px) {
+    .freezer-section {
+        padding: 3.5rem 0.75rem;
+    }
+
+    .freezer-window {
+        aspect-ratio: 1.65 / 1;
+    }
+
+    .freezer-tub {
+        width: 19.5%;
+    }
+
+    .freezer-photo:active {
+        box-shadow: 0 0 1.2cqw 0.3cqw rgba(255, 247, 218, 0.9),
+                    0 0 3cqw 0.8cqw rgba(240, 182, 214, 0.7);
+        filter: brightness(1.06) saturate(1.08);
+    }
+}

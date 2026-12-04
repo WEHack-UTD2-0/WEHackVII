@@ -308,7 +308,7 @@
        flex: none;
        width: min(48vw, calc((100vh - 110px) * 1000 / 1500), 760px);
    }
-   @media (max-width: 800px) {
+   @media (max-width: 767px) {
        .mag-layout {
            flex-direction: column;
        }
@@ -319,4 +319,12 @@
        .mag-layout .mag-stand {
            width: min(92vw, 520px);
        }
-   }
+       .wm-viewer {
+        gap: 14px !important;
+        padding: 12px !important;
+       }
+        .wm-wire {
+            font-size: 13px;
+            padding: 7px 14px;
+       }
+    }

@@ -285,3 +285,20 @@
   font-size: clamp(1rem, 2.4vw, 1.5rem);
   text-align: center;
 }
+
+@media (max-width: 767px) {
+  .livestream-container {
+      padding: 3.5rem 0.75rem;
+  }
+
+  .checkout,
+  .checkout-tv {
+      width: 94vw;
+      max-width: 100%;
+  }
+
+  .watch-btn {
+      font-size: 0.95rem;
+      padding: 0.75rem 1.25rem;
+  }
+}

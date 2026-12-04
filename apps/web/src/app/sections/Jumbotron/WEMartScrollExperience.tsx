@@ -72,6 +72,10 @@ export default function WEMartScrollExperience({
     m2: 0,
   });
 
+  // Hover states for the left poster and right countdown
+  const [isLeftPosterHovered, setIsLeftPosterHovered] = useState(false);
+  const [isCountdownHovered, setIsCountdownHovered] = useState(false);
+
   // Track natural aspect ratios of wemart-hero.png and Countdown-Updated.png so cover/overlay math is 100% pixel-exact
   const heroAspectRef = useRef<number>(DEFAULT_HERO_ASPECT);
   const countdownAspectRef = useRef<number>(DEFAULT_COUNTDOWN_ASPECT);
@@ -403,13 +407,14 @@ export default function WEMartScrollExperience({
           );
 
           // Uniform isotropic scale locked strictly to the rendered yellow glass pane dimensions
+          const isMobile = vw < 768;
           const leftLeafPxW = (projWidthPx * DOOR_SPLIT_PCT) / 100;
           const rightLeafPxW = (projWidthPx * (100 - DOOR_SPLIT_PCT)) / 100;
           const leafPxH = projHeightPx;
 
           if (leftPosterInnerRef.current) {
-            const targetW = leftLeafPxW * 0.64;
-            const targetH = leafPxH * 0.56;
+            const targetW = leftLeafPxW * (isMobile ? 0.88 : 0.64);
+            const targetH = leafPxH * (isMobile ? 0.72 : 0.56);
             const uniformScale = Math.min(
               targetW / POSTER_BASE_W,
               targetH / POSTER_BASE_H,
@@ -423,8 +428,8 @@ export default function WEMartScrollExperience({
             rightPosterInnerRef.current.style.width = `${cdW}px`;
             rightPosterInnerRef.current.style.height = `${cdH}px`;
 
-            const targetW = rightLeafPxW * 0.78;
-            const targetH = leafPxH * 0.56;
+            const targetW = rightLeafPxW * (isMobile ? 0.92 : 0.78);
+            const targetH = leafPxH * (isMobile ? 0.72 : 0.56);
             const uniformScale = Math.min(targetW / cdW, targetH / cdH);
             rightPosterInnerRef.current.style.transform = `translate(-50%, -50%) scale(${uniformScale})`;
           }
@@ -497,14 +502,27 @@ export default function WEMartScrollExperience({
       }
     };
 
+    const onReturn = () => {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      ticking = false;
+      updateFrame();
+    };
+
     updateFrame();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll, { passive: true });
+    window.addEventListener("pageshow", onReturn);
+    document.addEventListener("visibilitychange", onReturn);
 
     return () => {
       if (rafId !== null) cancelAnimationFrame(rafId);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
+      window.removeEventListener("pageshow", onReturn);
+      document.removeEventListener("visibilitychange", onReturn);
     };
   }, []);
 
@@ -534,7 +552,7 @@ export default function WEMartScrollExperience({
       {/* PERSISTENT FIXED VIEWPORT STAGE (z-index: 0, lifts upward when footer scrolls in) */}
       <div
         ref={stageRef}
-        aria-hidden="true"
+        className="h-[100dvh]"
         style={{
           position: "fixed",
           inset: 0,
@@ -548,6 +566,7 @@ export default function WEMartScrollExperience({
         {/* 1A. Bright Store Interior (storelight.png) */}
         <div
           ref={storeLightRef}
+          aria-hidden="true"
           style={{
             position: "absolute",
             inset: 0,
@@ -566,6 +585,7 @@ export default function WEMartScrollExperience({
         {/* 1B. Dimmed Store Interior (storedim.png) for light flicker */}
         <div
           ref={storeDimRef}
+          aria-hidden="true"
           style={{
             position: "absolute",
             inset: 0,
@@ -583,6 +603,7 @@ export default function WEMartScrollExperience({
         {/* 1C. Dark Store Interior (storedark.png) */}
         <div
           ref={storeDarkRef}
+          aria-hidden="true"
           style={{
             position: "absolute",
             inset: 0,
@@ -600,6 +621,7 @@ export default function WEMartScrollExperience({
         {/* 1D. Deep Night Tint over storedark.png before farewell message */}
         <div
           ref={darkTintRef}
+          aria-hidden="true"
           style={{
             position: "absolute",
             inset: 0,
@@ -612,6 +634,7 @@ export default function WEMartScrollExperience({
         {/* 2. Wider, More Solid Beige/Cream Veil over Store Aisle for Content Sections */}
         <div
           ref={yellowVeilRef}
+          aria-hidden="true"
           style={{
             position: "absolute",
             inset: 0,
@@ -625,6 +648,7 @@ export default function WEMartScrollExperience({
         {/* 3. Exterior Storefront Layer (wemart-hero.png) — sized to exact cover-fit image box */}
         <div
           ref={exteriorRef}
+          aria-hidden="true"
           className="jumbotron-bg-layer"
           style={{
             position: "absolute",
@@ -765,10 +789,13 @@ export default function WEMartScrollExperience({
               height: "100%",
               willChange: "transform",
               transform: "translate3d(0%, 0, 0)",
+              pointerEvents: "none",
             }}
           >
             <div
               ref={leftPosterInnerRef}
+              onMouseEnter={() => setIsLeftPosterHovered(true)}
+              onMouseLeave={() => setIsLeftPosterHovered(false)}
               style={{
                 position: "absolute",
                 top: "50%",
@@ -779,6 +806,14 @@ export default function WEMartScrollExperience({
                 transform: "translate(-50%, -50%) scale(1)",
                 borderRadius: "2px",
                 overflow: "hidden",
+                filter: isLeftPosterHovered
+                  ? "brightness(1.08) drop-shadow(0 0 12px rgba(255, 253, 247, 0.85))"
+                  : "none",
+                boxShadow: isLeftPosterHovered
+                  ? "0 0 18px rgba(255, 253, 247, 0.75)"
+                  : "none",
+                transition: "filter 0.22s ease, box-shadow 0.22s ease",
+                pointerEvents: "auto",
                 WebkitFontSmoothing: "antialiased",
               }}
             >
@@ -908,10 +943,13 @@ export default function WEMartScrollExperience({
               height: "100%",
               willChange: "transform",
               transform: "translate3d(0%, 0, 0)",
+              pointerEvents: "none",
             }}
           >
             <div
               ref={rightPosterInnerRef}
+              onMouseEnter={() => setIsCountdownHovered(true)}
+              onMouseLeave={() => setIsCountdownHovered(false)}
               style={{
                 position: "absolute",
                 top: "49.5%",
@@ -920,6 +958,11 @@ export default function WEMartScrollExperience({
                 height: `${COUNTDOWN_BASE_W / DEFAULT_COUNTDOWN_ASPECT}px`,
                 transformOrigin: "center center",
                 transform: "translate(-50%, -50%) scale(1)",
+                filter: isCountdownHovered
+                  ? "brightness(1.08) drop-shadow(0 0 12px rgba(255, 253, 247, 0.85))"
+                  : "none",
+                transition: "filter 0.22s ease",
+                pointerEvents: "auto",
                 WebkitFontSmoothing: "antialiased",
               }}
             >
@@ -1051,6 +1094,7 @@ export default function WEMartScrollExperience({
         {/* 3B. Deep Midnight Navy Nighttime Tint over Jumbotron on Exit */}
         <div
           ref={exteriorNightOverlayRef}
+          aria-hidden="true"
           style={{
             position: "absolute",
             inset: 0,
@@ -1071,14 +1115,17 @@ export default function WEMartScrollExperience({
             zIndex: 8,
             justifyContent: "flex-start",
             alignItems: "flex-start",
+            pointerEvents: "none",
           }}
         >
           <div className="mt-12 flex flex-col items-start text-left sm:mt-16 md:ml-[1.5rem] md:mt-[4.5rem]">
             <h1
-              className="my-1 text-4xl tracking-wider sm:text-6xl md:text-7xl lg:text-8xl"
+              className="my-1 tracking-wider"
               style={{
                 fontFamily: delaGothicOne.style.fontFamily,
                 fontWeight: 400,
+                fontSize: "clamp(2.25rem, 6vw, 6rem)",
+                lineHeight: 1.05,
                 color: "#0A2259",
                 textShadow: `
                   -2px -2px 0 #FFFFFF,
@@ -1097,10 +1144,12 @@ export default function WEMartScrollExperience({
             </h1>
 
             <h2
-              className="mt-1 text-xl tracking-wider sm:text-2xl md:text-3xl lg:text-4xl"
+              className="mt-1 tracking-wider"
               style={{
                 fontFamily: delaGothicOne.style.fontFamily,
                 fontWeight: 400,
+                fontSize: "clamp(1.25rem, 2.4vw, 2.25rem)",
+                lineHeight: 1.1,
                 color: "#538FDD",
                 textShadow: `
                   -1px -1px 0 #FFFFFF,
@@ -1123,6 +1172,7 @@ export default function WEMartScrollExperience({
         {/* 5. Closing Farewell Text ("Thank you for visiting WEMart, come back soon!") */}
         <div
           ref={thankYouRef}
+          aria-hidden="true"
           style={{
             position: "absolute",
             inset: 0,
@@ -1134,6 +1184,7 @@ export default function WEMartScrollExperience({
             justifyContent: "center",
             padding: "0 1.5rem",
             textAlign: "center",
+            pointerEvents: "none",
           }}
         >
           <p
@@ -1155,29 +1206,32 @@ export default function WEMartScrollExperience({
         {/* 6. White Flash Overlay */}
         <div
           ref={whiteFlashRef}
+          aria-hidden="true"
           style={{
             position: "absolute",
             inset: 0,
             backgroundColor: "#FFFFFF",
             opacity: 0,
             zIndex: 10,
+            pointerEvents: "none",
           }}
         />
       </div>
 
       {/* FOREGROUND SCROLLING FLOW (z-index: 10) */}
-      <div style={{ position: "relative", zIndex: 10 }}>
+      <div style={{ position: "relative", zIndex: 10, pointerEvents: "none" }}>
         {/* ENTRY RUNWAY: Zoom in -> poster pause -> white flash -> 1.5s storelight hold */}
         <section
           ref={entryRunwayRef}
           id="home"
-          style={{ height: "420vh", width: "100%", pointerEvents: "none" }}
+          className="h-[290vh] w-full pointer-events-none sm:h-[420vh]"
         />
 
         {/* MAIN CONTENT SECTIONS (Padded wrapper so beige veil extends generously beyond sections) */}
         <div
           ref={contentWrapperRef}
           className="relative w-full py-12 sm:py-16"
+          style={{ pointerEvents: "auto" }}
         >
           {children}
         </div>
@@ -1186,11 +1240,14 @@ export default function WEMartScrollExperience({
         <section
           ref={exitRunwayRef}
           id="goodbye"
-          style={{ height: "440vh", width: "100%", pointerEvents: "none" }}
+          className="h-[300vh] w-full pointer-events-none sm:h-[440vh]"
         />
 
         {/* 7. CLOSING FOOTER IN NORMAL FLOW BELOW THE ZOOM-OUT (Stays completely below the Jumbotron) */}
-        <footer className="relative z-20 w-full border-t-2 border-[#538FDD]/70 bg-[#00072D] px-4 py-8 text-[#C5D9EB] sm:px-6 sm:py-10">
+        <footer
+          className="relative z-20 w-full border-t-2 border-[#538FDD]/70 bg-[#00072D] px-4 py-8 text-[#C5D9EB] sm:px-6 sm:py-10"
+          style={{ pointerEvents: "auto" }}
+        >
           <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 md:flex-row">
             {/* Left: Centered WEMart 27' Logo (2x Bigger) Above Made with <3 by WEHack */}
             <div className="flex flex-col items-center justify-center gap-2 text-center">

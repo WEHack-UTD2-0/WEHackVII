@@ -14,8 +14,8 @@ interface NavbarProps {
 }
 
 const NAV_LINKS = [
-    { name: "Sponsors", href: "#Sponsor" },
-    { name: "FAQ", href: "#FAQ" },
+    { name: "Sponsors", href: "/#Sponsor" },
+    { name: "FAQ", href: "/#FAQ" },
     { name: "MLH Conduct", href: "http://hackp.ac/coc", external: true },
     // {
     //     name: "Hackerpack",
@@ -64,7 +64,7 @@ export default async function Navbar({ className }: NavbarProps) {
 
                     {/* Navigation Links, Button, and Hamburger Menu scooted left */}
                     <div className="flex items-center justify-end gap-x-2.5 pr-1 sm:gap-x-3.5 md:pr-2 lg:gap-x-5">
-                        <div className="hidden items-center justify-end gap-x-4 lg:flex xl:gap-x-6">
+                        <div className="hidden items-center justify-end gap-x-4 md:flex xl:gap-x-6">
                             <NavBarLinksGrouper />
                             {NAV_LINKS.map((link) => (
                                 <a
@@ -89,7 +89,7 @@ export default async function Navbar({ className }: NavbarProps) {
                         </div>
 
                         {/* Authentication / CTA Button */}
-                        <div className="hidden gap-x-3 lg:flex">
+                        <div className="hidden gap-x-3 md:flex">
                             {user ? (
                                 <Link
                                     href={

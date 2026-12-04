@@ -199,3 +199,13 @@
 .circle p {
   font-family: var(--font-junge);
 }
+
+.jumboText-container h1 {
+  font-size: clamp(2.25rem, 5.5vw, 5.5rem) !important;
+  line-height: 1.05 !important;
+}
+
+.jumboText-container h2 {
+  font-size: clamp(1.25rem, 2.5vw, 2.25rem) !important;
+  line-height: 1.15 !important;
+}

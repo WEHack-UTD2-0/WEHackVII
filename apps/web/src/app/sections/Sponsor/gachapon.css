@@ -55,8 +55,8 @@
 }
 
 .gachapon-gold   { width: var(--gold-w); }
-.gachapon-silver { width: var(--gold-w); }
-.gachapon-bronze { width: var(--gold-w); }
+.gachapon-silver { width: var(--silver-w); }
+.gachapon-bronze { width: var(--bronze-w); }
 
 .gachapon:hover {
     transform: scale(1.05);
@@ -86,15 +86,6 @@
     line-height: 1;
     color: #2f3d5c;
     white-space: nowrap;
-}
-
-/* Mobile: all tiers the same size, two per row */
-@media (max-width: 640px) {
-    .gachapon-grid {
-        --gold-w: 40vw;
-        --silver-w: 40vw;
-        --bronze-w: 40vw;
-    }
 }
 
 /* ---------------------------------------------------------------- */
@@ -276,8 +267,52 @@
     box-shadow: 1px 1px 0 #1f2a40;
 }
 
-@media (max-width: 640px) {
+/* ---------------------------------------------------------------- */
+/* Mobile horizontal snap carousel (<= 768px)                       */
+/* ---------------------------------------------------------------- */
+@media (max-width: 768px) {
+    .gachapon-grid {
+        --gold-w: min(56vw, 220px);
+        --silver-w: min(56vw, 220px);
+        --bronze-w: min(56vw, 220px);
+        width: 100%;
+        max-width: 100%;
+        overflow: hidden;
+    }
+
+    .tier-row {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        align-items: flex-end !important;
+        justify-content: flex-start !important;
+        overflow-x: auto;
+        overflow-y: visible;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        gap: 20px !important;
+        padding: 20px 14vw 24px;
+        scrollbar-width: none;
+    }
+
+    .tier-row::-webkit-scrollbar {
+        display: none;
+    }
+
+    .tier-group {
+        flex: 0 0 auto;
+        scroll-snap-align: center;
+    }
+
+    .tier-machines {
+        flex-wrap: nowrap;
+        gap: 14px;
+    }
+
     .sponsor-polaroid {
-        width: 70vw;
+        flex: 0 0 min(70vw, 275px);
+        width: min(70vw, 275px);
+        max-width: 275px;
+        scroll-snap-align: center;
     }
 }

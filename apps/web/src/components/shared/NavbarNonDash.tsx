@@ -3,23 +3,22 @@ import Image from "next/image";
 import c from "config";
 import { Button } from "../shadcn/ui/button";
 import ProfileButton from "./ProfileButton";
-import { auth, currentUser } from "@clerk/nextjs";
+import { currentUser } from "@clerk/nextjs";
 import NavBarLinksGrouper from "./NavBarLinksGrouper";
-import { Oswald } from "next/font/google";
 import { cn } from "@/lib/utils/client/cn";
 import { getUser } from "db/functions";
 import "./Nav.css";
-import DashNavItem from "../dash/shared/DashNavItem";
-
-const oswald = Oswald({
-	variable: "--font-oswald",
-	subsets: ["latin"],
-});
 
 interface NavbarNonDashProps {
 	className?: string;
 	title: string;
 }
+
+const NAV_LINKS = [
+	{ name: "Sponsors", href: "/#Sponsor" },
+	{ name: "FAQ", href: "/#FAQ" },
+	{ name: "MLH Conduct", href: "http://hackp.ac/coc", external: true },
+];
 
 export default async function NavbarNonDash({
 	className,
@@ -28,69 +27,136 @@ export default async function NavbarNonDash({
 	const user = await currentUser();
 	const registrationIsComplete =
 		user != null && (await getUser(user.id)) != undefined;
+
 	return (
-		<div className="fixed z-50 w-screen pt-[0.1rem]">
-			<div className={cn(`relative top-0 z-50 h-16 w-screen`, className)}>
-				<div className="mx-auto grid h-full w-full max-w-7xl grid-flow-col grid-cols-2 px-2 sm:px-5 lg:max-w-full lg:px-5">
-					<div className="col-span-3 flex items-center justify-start gap-x-5 pl-4 md:pl-0">
-						<Link href="/">
+		<>
+			<link
+				rel="stylesheet"
+				href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap"
+			/>
+
+			<div className="fixed left-0 right-0 top-0 z-50 pl-3 pr-20 pt-2.5 sm:pl-6 sm:pr-24 md:pr-28 lg:pl-8 lg:pr-32">
+				<div
+					className={cn(
+						`relative mx-auto flex h-14 w-full max-w-6xl items-center justify-between rounded-2xl border-[1.5px] border-[#538FDD] bg-[#FFFDF7]/95 px-3 shadow-[3px_3px_0px_#538FDD] backdrop-blur-md sm:px-4 md:h-16 md:px-6`,
+						className,
+					)}
+				>
+					{/* Left: WEMart 27' Logo + Current Page Title */}
+					<div className="flex items-center justify-start gap-x-2.5 sm:gap-x-3.5">
+						<Link
+							href="/"
+							className="flex items-center transition-transform duration-200 hover:scale-105"
+						>
 							<Image
-								src={"/img/static/images/white wehack logo.png"}
+								src="/img/static/images/WEMart%2027'%20logo.png"
 								alt={c.hackathonName + " Logo"}
-								width={32}
-								height={32}
+								width={160}
+								height={160}
+								className="h-20 w-auto transform-gpu drop-shadow-[0_0px_10px_rgba(239,181,213,0.45)] sm:h-24 md:h-28"
 							/>
 						</Link>
 
-						<div className="h-[45%] w-[2px] rotate-[25deg] bg-muted-foreground" />
-						<h2 className="font-bold tracking-wide text-lg">{title}</h2>
+						{title && (
+							<>
+								<div className="h-5 w-[1.5px] bg-[#538FDD]/50" />
+								<span
+									className="truncate text-xs font-bold uppercase tracking-[0.11em] text-[#00072D] sm:text-sm"
+									style={{ fontFamily: "'IBM Plex Mono', monospace" }}
+								>
+									{title}
+								</span>
+							</>
+						)}
 					</div>
 
-					<div className="flex items-center justify-between space-x-5 pr-2 md:justify-center md:pr-0">
-						<div className="gap-x-4 hidden md:flex">
+					{/* Right: Nav Links, Auth CTA Button, and Profile Trigger */}
+					<div className="flex items-center justify-end gap-x-2.5 pr-1 sm:gap-x-3.5 md:pr-2 lg:gap-x-5">
+						<div className="hidden items-center justify-end gap-x-4 md:flex xl:gap-x-6">
+							<NavBarLinksGrouper />
+							{NAV_LINKS.map((link) => (
+								<a
+									key={link.name}
+									className="text-xs uppercase tracking-[0.11em] transition-colors duration-200 hover:opacity-75 xl:text-sm"
+									style={{
+										fontFamily: "'IBM Plex Mono', monospace",
+										fontWeight: 600,
+										color: "#00072D",
+									}}
+									href={link.href}
+									target={link.external ? "_blank" : undefined}
+									rel={
+										link.external
+											? "noopener noreferrer"
+											: undefined
+									}
+								>
+									{link.name}
+								</a>
+							))}
+						</div>
+
+						{/* Authentication / CTA Button */}
+						<div className="hidden gap-x-2.5 md:flex">
 							{user ? (
-								<>
-									<Link
-										href={
-											registrationIsComplete
-												? "/dash"
-												: "/register"
-										}
+								<Link
+									href={
+										registrationIsComplete
+											? "/dash"
+											: "/register"
+									}
+								>
+									<Button
+										className="h-9 rounded-xl border-[1.5px] border-[#00072D] bg-[#C5D9EB] px-4 py-1.5 text-xs uppercase tracking-[0.11em] text-[#00072D] shadow-[2px_2px_0px_#00072D] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#EFB5D5] hover:shadow-[3px_3px_0px_#00072D] xl:text-sm"
+										style={{
+											fontFamily:
+												"'IBM Plex Mono', monospace",
+											fontWeight: 700,
+										}}
 									>
-										<Button className="primary-btn w-full bg-[#D09C51] px-5 py-3 text-[#FFE9D7] hover:bg-[#CCBA97]">
-											{registrationIsComplete
-												? "Dashboard"
-												: "Complete Registration"}
-										</Button>
-									</Link>
-								</>
+										{registrationIsComplete
+											? "Dashboard"
+											: "Complete Registration"}
+									</Button>
+								</Link>
 							) : (
 								<>
-									<Link href={"/sign-in"}>
-										<Button className="primary-btn w-full bg-[#A6CDC4] px-5 py-3 text-[#282738] hover:bg-[#6e8d85]">
+									<Link href="/sign-in">
+										<Button
+											className="h-9 rounded-xl border-[1.5px] border-[#00072D] bg-[#FFFDF7] px-3.5 py-1.5 text-xs uppercase tracking-[0.11em] text-[#00072D] shadow-[2px_2px_0px_#00072D] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#C5D9EB] hover:shadow-[3px_3px_0px_#00072D] xl:text-sm"
+											style={{
+												fontFamily:
+													"'IBM Plex Mono', monospace",
+												fontWeight: 700,
+											}}
+										>
 											Sign In
 										</Button>
 									</Link>
-									<Link href={"/register"}>
-										<Button className="primary-btn w-full bg-[#A6CDC4] px-5 py-3 text-[#282738] hover:bg-[#6e8d85]">
+									<Link href="/register">
+										<Button
+											className="h-9 rounded-xl border-[1.5px] border-[#00072D] bg-[#C5D9EB] px-4 py-1.5 text-xs uppercase tracking-[0.11em] text-[#00072D] shadow-[2px_2px_0px_#00072D] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#EFB5D5] hover:shadow-[3px_3px_0px_#00072D] xl:text-sm"
+											style={{
+												fontFamily:
+													"'IBM Plex Mono', monospace",
+												fontWeight: 700,
+											}}
+										>
 											Register
 										</Button>
 									</Link>
 								</>
 							)}
 						</div>
-						<div className="relative">
+
+						{/* Hamburger Menu & Profile Trigger */}
+						<div className="relative origin-right scale-105 md:scale-110 [&_svg]:h-6 [&_svg]:w-6">
 							<ProfileButton />
 						</div>
 					</div>
 				</div>
-				{/* <div className="flex h-12 w-full border-b border-b-border bg-nav px-5">
-					{Object.entries(c.dashPaths.dash).map(([name, path]) => (
-						<DashNavItem key={name} name={name} path={path} />
-					))}
-				</div> */}
 			</div>
-		</div>
+		</>
 	);
 }
 

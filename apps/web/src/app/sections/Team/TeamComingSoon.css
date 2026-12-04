@@ -180,11 +180,17 @@
   
   /* ---------- small screens ---------- */
   @media (max-width: 767px) {
+    .tcs-section {
+        height: 210vh;
+    }
+    .tcs-section .tm-sticky {
+        height: 100dvh;
+    }
     .tcs-soon { align-items: center; gap: 10px; }
     .tcs-note { font-size: 14px; text-align: center; max-width: 30ch; }
-    .tcs-section .tm-basket { top: calc(10vh + 300px); }
-    .tcs-bubble { font-size: 22px; max-width: 300px; } /* basket is scaled down on phones */
-  }
+    .tcs-section .tm-basket { top: calc(10dvh + 270px); }
+    .tcs-bubble { font-size: 22px; max-width: 300px; }
+}
   
   /* ---------- animations ---------- */
   @keyframes tcs-bob {
@@ -205,3 +211,4 @@
     .tcs-mascot, .tcs-pill-dot, .tcs-dots i { animation: none; }
     .tcs-mascot img, .tcs-bubble { transition: none; }
   }
+

@@ -189,3 +189,34 @@
         height: 100%;
     }
 }
+
+@media (max-width: 768px) {
+    .gachapon-grid {
+        width: 100%;
+        overflow: hidden;
+    }
+
+    .tier-row {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        justify-content: flex-start !important;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        gap: 16px !important;
+        padding: 8px 16px 16px;
+        scrollbar-width: none;
+    }
+
+    .tier-row::-webkit-scrollbar {
+        display: none;
+    }
+
+    .tier-group,
+    .sponsor-polaroid {
+        flex: 0 0 72vw;
+        max-width: 290px;
+        scroll-snap-align: center;
+    }
+}

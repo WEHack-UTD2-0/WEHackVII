@@ -1,4 +1,5 @@
 "use client";
+
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Dela_Gothic_One } from "next/font/google";
@@ -546,7 +547,7 @@ export default function WEMartScrollExperience({
       />
       <link
         rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=IBM+Plex+Mono:wght@400;500;600;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=IBM+Plex+Mono:wght@400;500;600;700&family=Quicksand:wght@600;700&family=Varela+Round&family=Zen+Maru+Gothic:wght@500;700;900&display=swap"
       />
 
       {/* PERSISTENT FIXED VIEWPORT STAGE (z-index: 0, lifts upward when footer scrolls in) */}
@@ -883,17 +884,17 @@ export default function WEMartScrollExperience({
                 >
                   <span
                     style={{
-                      color: "#D63384",
+                      color: "#538FDD",
                       textShadow: "0.75px 0.75px 0px #FFFDF7",
                     }}
                   >
                     WEHack
                   </span>{" "}
                   is an{" "}
-                  <span style={{ color: "#2563EB" }}>inclusive hackathon</span>{" "}
+                  <span style={{ color: "#538FDD" }}>inclusive hackathon</span>{" "}
                   that empowers women, nonbinary individuals, and other
                   underrepresented groups in technology to{" "}
-                  <span style={{ color: "#2563EB" }}>
+                  <span style={{ color: "#538FDD" }}>
                     learn, create, and connect
                   </span>
                   .
@@ -913,13 +914,13 @@ export default function WEMartScrollExperience({
                   }}
                 >
                   From{" "}
-                  <span style={{ color: "#2563EB" }}>
+                  <span style={{ color: "#538FDD" }}>
                     building projects and attending workshops
                   </span>{" "}
                   to networking with sponsors and{" "}
                   <span
                     style={{
-                      color: "#D63384",
+                      color: "#538FDD",
                       textShadow: "0.75px 0.75px 0px #FFFDF7",
                     }}
                   >
@@ -1105,7 +1106,7 @@ export default function WEMartScrollExperience({
           }}
         />
 
-        {/* 4. Hero Title Overlay (Scaled Down Slightly & Moved Up ~0.5 in) */}
+        {/* 4. Hero Title Overlay (Polished Spacing & Balanced Neon Double Frame) */}
         <div
           ref={heroTextRef}
           className="jumboText-container jumbotron-text-overlay absolute inset-0"
@@ -1118,54 +1119,85 @@ export default function WEMartScrollExperience({
             pointerEvents: "none",
           }}
         >
-          <div className="mt-12 flex flex-col items-start text-left sm:mt-16 md:ml-[1.5rem] md:mt-[4.5rem]">
-            <h1
-              className="my-1 tracking-wider"
+          <div className="mt-16 flex flex-col items-start text-left sm:mt-20 md:ml-[1.5rem] md:mt-[6rem]">
+            {/* Outer Theme Neon Rectangle Frame (#538FDD & #C5D9EB over #00072D / #060F38) */}
+            <div
+              className="relative rounded-2xl px-7 py-4 sm:px-11 sm:py-5"
               style={{
-                fontFamily: delaGothicOne.style.fontFamily,
-                fontWeight: 400,
-                fontSize: "clamp(2.25rem, 6vw, 6rem)",
-                lineHeight: 1.05,
-                color: "#0A2259",
-                textShadow: `
-                  -2px -2px 0 #FFFFFF,
-                  2px -2px 0 #FFFFFF,
-                  -2px  2px 0 #FFFFFF,
-                  2px  2px 0 #FFFFFF,
-                  0px -2px 0 #FFFFFF,
-                  0px  2px 0 #FFFFFF,
-                  -2px  0px 0 #FFFFFF,
-                  2px  0px 0 #FFFFFF,
-                  0 0 18px rgba(255, 255, 255, 0.75)
+                background:
+                  "linear-gradient(180deg, rgba(0, 7, 45, 0.94) 0%, rgba(6, 15, 56, 0.97) 100%)",
+                border: "3px solid #C5D9EB",
+                boxShadow: `
+                  0 0 6px #538FDD,
+                  0 0 18px #538FDD,
+                  0 0 34px rgba(83, 143, 221, 0.72),
+                  inset 0 0 10px #538FDD,
+                  inset 0 0 22px rgba(0, 7, 45, 0.9)
                 `,
               }}
             >
-              A Trip to WEMart
-            </h1>
+              {/* Inner Secondary Neon Tube Border (#EFB5D5 & #EDD0E0) */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-[6px] rounded-xl"
+                style={{
+                  border: "1.5px solid #EFB5D5",
+                  boxShadow:
+                    "0 0 8px rgba(239, 181, 213, 0.72), inset 0 0 8px rgba(237, 208, 224, 0.45)",
+                }}
+              />
 
-            <h2
-              className="mt-1 tracking-wider"
+              {/* Single Crisp Neon Tube Heading: #EDD0E0 core, #00072D outline, #EFB5D5 outer glow */}
+              <h1
+                className="relative m-0 uppercase select-none"
+                style={{
+                  fontFamily:
+                    "'Quicksand', 'Varela Round', ui-rounded, sans-serif",
+                  fontWeight: 700,
+                  fontSize: "clamp(2.15rem, 5.6vw, 5.6rem)",
+                  lineHeight: 1.08,
+                  letterSpacing: "0.1em",
+                  color: "#EDD0E0",
+                  WebkitTextStroke: "2px #00072D",
+                  paintOrder: "stroke fill",
+                  textShadow: `
+                    0 0 6px #EFB5D5,
+                    0 0 14px #EFB5D5,
+                    0 0 26px rgba(239, 181, 213, 0.88),
+                    0 0 40px rgba(237, 208, 224, 0.7)
+                  `,
+                }}
+              >
+                A Trip to WEMart
+              </h1>
+            </div>
+
+            {/* Aligned Date Strip Directly Beneath Left Edge of Neon Sign */}
+            <div
+              className="ml-0 mt-2.5 inline-flex items-center rounded-lg px-4 py-1.5"
               style={{
-                fontFamily: delaGothicOne.style.fontFamily,
-                fontWeight: 400,
-                fontSize: "clamp(1.25rem, 2.4vw, 2.25rem)",
-                lineHeight: 1.1,
-                color: "#538FDD",
-                textShadow: `
-                  -1px -1px 0 #FFFFFF,
-                  1px -1px 0 #FFFFFF,
-                  -1px  1px 0 #FFFFFF,
-                  1px  1px 0 #FFFFFF,
-                  0px -1px 0 #FFFFFF,
-                  0px  1px 0 #FFFFFF,
-                  -1px  0px 0 #FFFFFF,
-                  1px  0px 0 #FFFFFF,
-                  0 0 18px rgba(255, 255, 255, 0.75)
-                `,
+                backgroundColor: "rgba(0, 7, 45, 0.92)",
+                border: "1.5px solid #538FDD",
+                boxShadow:
+                  "0 0 10px rgba(83, 143, 221, 0.55), inset 0 0 8px rgba(0, 7, 45, 0.85)",
               }}
             >
-              April 17-18
-            </h2>
+              <h2
+                className="m-0 uppercase select-none"
+                style={{
+                  fontFamily:
+                    "'Quicksand', 'Varela Round', ui-rounded, sans-serif",
+                  fontWeight: 700,
+                  fontSize: "clamp(1rem, 1.8vw, 1.6rem)",
+                  lineHeight: 1.1,
+                  letterSpacing: "0.16em",
+                  color: "#EDD0E0",
+                  textShadow: "0 0 8px rgba(239, 181, 213, 0.75)",
+                }}
+              >
+                April 17-18
+              </h2>
+            </div>
           </div>
         </div>
 

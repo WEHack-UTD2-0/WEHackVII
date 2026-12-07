@@ -19,6 +19,8 @@ import Livestream from "./sections/Livestream/Livestream";
 // import Schedule from "./sections/Schedule/Schedule";
 // import Menu from "./sections/Menu/Menu";
 
+export const dynamic = "force-dynamic";
+
 export default function Home() {
   return (
     <div className="App">
@@ -44,6 +46,3 @@ export default function Home() {
     </div>
   );
 }
-
-export const runtime = "edge";
-export const revalidate = 30;

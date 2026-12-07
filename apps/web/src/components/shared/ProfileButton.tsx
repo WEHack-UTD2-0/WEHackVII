@@ -101,6 +101,8 @@ export default async function ProfileButton() {
 		);
 	}
 
+	const isAdminOrSuperAdmin = ["admin", "super_admin"].includes(user.role);
+
 	return (
 		<DropdownMenu modal={false}>
 			<DropdownMenuTrigger asChild>
@@ -132,30 +134,36 @@ export default async function ProfileButton() {
 				<DropdownMenuSeparator className="bg-[#538FDD]/25" />
 				<DropdownMenuGroup>
 					<DropdownMenuItem asChild className="cursor-pointer">
-						<Link href="/">Home</Link>
+						<a href="/">Home</a>
 					</DropdownMenuItem>
-					<DropdownMenuItem asChild className="cursor-pointer">
-						<Link href="/rsvp">RSVP</Link>
-					</DropdownMenuItem>
+					{isAdminOrSuperAdmin && (
+						<DropdownMenuItem asChild className="cursor-pointer">
+							<Link href="/rsvp">RSVP</Link>
+						</DropdownMenuItem>
+					)}
 					<DropdownMenuItem asChild className="cursor-pointer font-semibold">
 						<Link href="/dash">Dashboard</Link>
 					</DropdownMenuItem>
 					<DropdownMenuItem asChild className="cursor-pointer">
 						<Link href={`/@${user.hackerTag}`}>Profile</Link>
 					</DropdownMenuItem>
-					<DropdownMenuItem asChild className="cursor-pointer">
-						<Link href="/dash/pass">Event Pass</Link>
-					</DropdownMenuItem>
-					<DropdownMenuItem asChild className="cursor-pointer">
-						<a href={c.links.discord} target="_blank" rel="noopener noreferrer">
-							Discord
-						</a>
-					</DropdownMenuItem>
-					<DropdownMenuItem asChild className="cursor-pointer">
-						<a href={c.links.guide} target="_blank" rel="noopener noreferrer">
-							Hacker Pack
-						</a>
-					</DropdownMenuItem>
+					{isAdminOrSuperAdmin && (
+						<>
+							<DropdownMenuItem asChild className="cursor-pointer">
+								<Link href="/dash/pass">Event Pass</Link>
+							</DropdownMenuItem>
+							<DropdownMenuItem asChild className="cursor-pointer">
+								<a href={c.links.discord} target="_blank" rel="noopener noreferrer">
+									Discord
+								</a>
+							</DropdownMenuItem>
+							<DropdownMenuItem asChild className="cursor-pointer">
+								<a href={c.links.guide} target="_blank" rel="noopener noreferrer">
+									Hacker Pack
+								</a>
+							</DropdownMenuItem>
+						</>
+					)}
 
 					{["admin", "super_admin", "volunteer"].includes(user.role) && (
 						<>

@@ -1,153 +1,201 @@
-"use client";
-import React from "react";
-import Link from "next/link";
-import { useUser, useClerk } from "@clerk/nextjs";
+import c from "config";
 import {
-    DropdownMenu,
-    DropdownMenuContent,
-    DropdownMenuItem,
-    DropdownMenuTrigger,
+	DropdownMenu,
+	DropdownMenuContent,
+	DropdownMenuGroup,
+	DropdownMenuItem,
+	DropdownMenuLabel,
+	DropdownMenuSeparator,
+	DropdownMenuTrigger,
 } from "@/components/shadcn/ui/dropdown-menu";
+import {
+	Avatar,
+	AvatarFallback,
+	AvatarImage,
+} from "@/components/shadcn/ui/avatar";
 import { Button } from "@/components/shadcn/ui/button";
+import { auth, SignOutButton } from "@clerk/nextjs";
+import Link from "next/link";
+import DefaultDropdownTrigger from "../dash/shared/DefaultDropDownTrigger";
+import MobileNavBarLinks from "./MobileNavBarLinks";
+import { getUser } from "db/functions";
+import { clientLogOut } from "@/lib/utils/server/user";
 
-const MOBILE_NAV_LINKS = [
-    { name: "About", href: "#about-wehack" },
-    { name: "Sponsors", href: "#Sponsor" },
-    { name: "Donations", href: "#Donations" },
-    { name: "FAQ", href: "#FAQ" },
-    { name: "MLH Conduct", href: "http://hackp.ac/coc", external: true },
-    {
-        name: "Hackerpack",
-        href: "https://app.notion.com/p/WEHack-2027-Hacker-Guide-4220c607311280c08f47c950299935ef?source=copy_link",
-        external: true,
-    },
-];
+export default async function ProfileButton() {
+	const clerkUser = await auth();
+	const { userId } = clerkUser;
 
-export default function ProfileButton() {
-    const { isSignedIn, user } = useUser();
-    const { signOut } = useClerk();
+	if (!userId) {
+		return (
+			<DropdownMenu modal={false}>
+				<DropdownMenuTrigger
+					asChild
+					className="border-transparent bg-transparent hover:border-transparent hover:bg-transparent"
+				>
+					<Button className="relative rounded-full border-transparent bg-transparent hover:bg-transparent">
+						<DefaultDropdownTrigger />
+					</Button>
+				</DropdownMenuTrigger>
 
-    return (
-        <DropdownMenu>
-            {/* Hamburger Trigger: Transparent background, zero hover box */}
-            <DropdownMenuTrigger asChild>
-                <Button
-                    variant="ghost"
-                    aria-label="Open navigation menu"
-                    className="flex h-11 w-11 items-center justify-center p-0 bg-transparent hover:bg-transparent focus:bg-transparent active:bg-transparent focus:ring-0 focus-visible:ring-0 border-none shadow-none text-[#1A1C28]"
-                >
-                    <svg
-                        className="h-6 w-6 stroke-current text-[#1A1C28]"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        strokeWidth={2}
-                    >
-                        <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            d="M4 6h16M4 12h16M4 18h16"
-                        />
-                    </svg>
-                </Button>
-            </DropdownMenuTrigger>
+				<DropdownMenuContent
+					className="mt-2 w-44 border-[1.5px] border-[#538FDD] bg-[#FFFDF7] text-[#00072D] shadow-[3px_3px_0px_#538FDD] sm:w-48 lg:w-52"
+					align="end"
+					forceMount
+				>
+					<DropdownMenuGroup>
+						<DropdownMenuItem asChild className="cursor-pointer font-semibold">
+							<Link href="/sign-in">Sign In</Link>
+						</DropdownMenuItem>
+						<DropdownMenuItem asChild className="cursor-pointer font-semibold">
+							<Link href="/register">Register</Link>
+						</DropdownMenuItem>
 
-            <DropdownMenuContent
-                align="end"
-                className="z-50 w-64 rounded-xl border border-[#C5D9EB]/30 bg-[#1A1C28]/95 p-3 text-[#C5D9EB] shadow-2xl backdrop-blur-xl focus:outline-none"
-            >
-                {/* User Header when Logged In */}
-                {isSignedIn && (
-                    <div className="mb-2 border-b border-[#C5D9EB]/20 px-2 pb-2 pt-1">
-                        <span
-                            className="text-[11px] uppercase tracking-wider text-[#C5D9EB]/70"
-                            style={{ fontFamily: "'Dela Gothic One', sans-serif" }}
-                        >
-                            Signed in as
-                        </span>
-                        <p
-                            className="truncate text-sm font-semibold text-[#C5D9EB]"
-                            style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
-                        >
-                            {user?.primaryEmailAddress?.emailAddress}
-                        </p>
-                    </div>
-                )}
+						<MobileNavBarLinks />
 
-                {/* Mobile Navigation Links */}
-                <div className="flex flex-col space-y-1 lg:hidden">
-                    {MOBILE_NAV_LINKS.map((link) => (
-                        <DropdownMenuItem key={link.name} asChild>
-                            <a
-                                href={link.href}
-                                target={link.external ? "_blank" : undefined}
-                                rel={link.external ? "noopener noreferrer" : undefined}
-                                className="block rounded-lg px-3 py-2 text-xs uppercase tracking-[0.06em] text-[#C5D9EB] transition-colors hover:bg-[#C5D9EB]/15 hover:text-[#C5D9EB] focus:bg-[#C5D9EB]/15 focus:text-[#C5D9EB] focus:outline-none"
-                                style={{ 
-                                    fontFamily: "'Dela Gothic One', sans-serif",
-                                    fontWeight: 400,
-                                }}
-                            >
-                                {link.name}
-                            </a>
-                        </DropdownMenuItem>
-                    ))}
-                    <div className="my-2 border-t border-[#C5D9EB]/20" />
-                </div>
+						<DropdownMenuSeparator className="bg-[#538FDD]/25" />
+						<DropdownMenuItem asChild className="cursor-pointer">
+							<Link href="/bug-report">Report a Bug</Link>
+						</DropdownMenuItem>
+					</DropdownMenuGroup>
+				</DropdownMenuContent>
+			</DropdownMenu>
+		);
+	}
 
-                {/* Actions: Register & Sign In / Sign Out */}
-                <div className="flex flex-col space-y-2 pt-1">
-                    
-                    {/* Register Option - Dela Gothic One */}
-                    <DropdownMenuItem asChild>
-                        <Link
-                            href="/register"
-                            className="flex w-full items-center justify-center rounded-lg border border-[#C5D9EB]/30 bg-transparent px-3 py-2.5 text-center text-xs uppercase tracking-[0.06em] transition-all duration-150 hover:bg-[#C5D9EB]/20 hover:border-[#C5D9EB] focus:bg-[#C5D9EB]/20 focus:outline-none !text-[#C5D9EB]"
-                            style={{ 
-                                fontFamily: "'Dela Gothic One', sans-serif",
-                                fontWeight: 400,
-                                color: "#C5D9EB",
-                            }}
-                        >
-                            Register
-                        </Link>
-                    </DropdownMenuItem>
+	let user = undefined;
+	try {
+		user = await getUser(userId);
+	} catch (error) {
+		console.error("ProfileButton getUser error:", error);
+	}
 
-                    {/* Sign In Option (when signed out) - Dela Gothic One */}
-                    {!isSignedIn && (
-                        <DropdownMenuItem asChild>
-                            <Link
-                                href="/sign-in"
-                                className="flex w-full items-center justify-center rounded-lg border border-[#C5D9EB]/30 bg-transparent px-3 py-2 text-xs uppercase tracking-[0.06em] transition-all duration-150 hover:bg-[#C5D9EB]/20 hover:border-[#C5D9EB] focus:bg-[#C5D9EB]/20 focus:outline-none !text-[#C5D9EB]"
-                                style={{ 
-                                    fontFamily: "'Dela Gothic One', sans-serif",
-                                    fontWeight: 400,
-                                    color: "#C5D9EB",
-                                }}
-                            >
-                                Sign In
-                            </Link>
-                        </DropdownMenuItem>
-                    )}
+	if (!user) {
+		return (
+			<DropdownMenu modal={false}>
+				<DropdownMenuTrigger
+					asChild
+					className="border-transparent bg-transparent hover:border-transparent hover:bg-transparent"
+				>
+					<Button className="relative rounded-full border-transparent focus-visible:ring-transparent focus-visible:ring-offset-transparent">
+						<DefaultDropdownTrigger />
+					</Button>
+				</DropdownMenuTrigger>
+				<DropdownMenuContent
+					className="mt-2 w-48 border-[1.5px] border-[#538FDD] bg-[#FFFDF7] text-[#00072D] shadow-[3px_3px_0px_#538FDD] sm:w-52"
+					align="end"
+					forceMount
+				>
+					<DropdownMenuGroup>
+						<DropdownMenuItem asChild className="cursor-pointer font-semibold">
+							<Link href="/register">Complete Registration</Link>
+						</DropdownMenuItem>
+						<MobileNavBarLinks />
+						<DropdownMenuSeparator className="bg-[#538FDD]/25" />
+						<DropdownMenuItem asChild className="cursor-pointer">
+							<Link href="/bug-report">Report a Bug</Link>
+						</DropdownMenuItem>
+					</DropdownMenuGroup>
+					<DropdownMenuSeparator className="bg-[#538FDD]/25" />
+					<SignOutButton signOutCallback={clientLogOut}>
+						<DropdownMenuItem className="cursor-pointer text-red-600 hover:!bg-destructive hover:text-white">
+							Sign out
+						</DropdownMenuItem>
+					</SignOutButton>
+				</DropdownMenuContent>
+			</DropdownMenu>
+		);
+	}
 
-                    {/* Sign Out Option (when signed in) - Dela Gothic One */}
-                    {isSignedIn && (
-                        <DropdownMenuItem asChild>
-                            <button
-                                onClick={() => signOut()}
-                                className="flex w-full items-center justify-center rounded-lg px-3 py-2 text-xs uppercase tracking-[0.06em] transition-all duration-150 hover:bg-[#C5D9EB]/20 focus:bg-[#C5D9EB]/20 focus:outline-none !text-[#C5D9EB]"
-                                style={{ 
-                                    fontFamily: "'Dela Gothic One', sans-serif",
-                                    fontWeight: 400,
-                                    color: "#C5D9EB",
-                                }}
-                            >
-                                Sign Out
-                            </button>
-                        </DropdownMenuItem>
-                    )}
+	const isAdminOrSuperAdmin = ["admin", "super_admin"].includes(user.role);
 
-                </div>
-            </DropdownMenuContent>
-        </DropdownMenu>
-    );
+	return (
+		<DropdownMenu modal={false}>
+			<DropdownMenuTrigger asChild>
+				<Button
+					variant="ghost"
+					className="relative h-8 w-8 rounded-full border-[1.5px] border-[#00072D] p-0"
+				>
+					<Avatar className="h-8 w-8">
+						<AvatarImage src={user.profilePhoto} alt={user.firstName} />
+						<AvatarFallback className="bg-[#C5D9EB] font-bold text-[#00072D]">
+							{user.firstName.charAt(0) + user.lastName.charAt(0)}
+						</AvatarFallback>
+					</Avatar>
+				</Button>
+			</DropdownMenuTrigger>
+			<DropdownMenuContent
+				className="mt-2 w-48 border-[1.5px] border-[#538FDD] bg-[#FFFDF7] text-[#00072D] shadow-[3px_3px_0px_#538FDD] sm:w-52"
+				align="end"
+				forceMount
+			>
+				<DropdownMenuLabel className="break-words font-normal">
+					<div className="flex flex-col space-y-1">
+						<p className="text-base font-bold leading-none text-[#00072D]">{`${user.firstName} ${user.lastName}`}</p>
+						<p className="text-xs font-medium leading-none text-[#538FDD]">
+							@{user.hackerTag}
+						</p>
+					</div>
+				</DropdownMenuLabel>
+				<DropdownMenuSeparator className="bg-[#538FDD]/25" />
+				<DropdownMenuGroup>
+					<DropdownMenuItem asChild className="cursor-pointer">
+						<a href="/">Home</a>
+					</DropdownMenuItem>
+					{isAdminOrSuperAdmin && (
+						<DropdownMenuItem asChild className="cursor-pointer">
+							<Link href="/rsvp">RSVP</Link>
+						</DropdownMenuItem>
+					)}
+					<DropdownMenuItem asChild className="cursor-pointer font-semibold">
+						<Link href="/dash">Dashboard</Link>
+					</DropdownMenuItem>
+					<DropdownMenuItem asChild className="cursor-pointer">
+						<Link href={`/@${user.hackerTag}`}>Profile</Link>
+					</DropdownMenuItem>
+					{isAdminOrSuperAdmin && (
+						<>
+							<DropdownMenuItem asChild className="cursor-pointer">
+								<Link href="/dash/pass">Event Pass</Link>
+							</DropdownMenuItem>
+							<DropdownMenuItem asChild className="cursor-pointer">
+								<a href={c.links.discord} target="_blank" rel="noopener noreferrer">
+									Discord
+								</a>
+							</DropdownMenuItem>
+							<DropdownMenuItem asChild className="cursor-pointer">
+								<a href={c.links.guide} target="_blank" rel="noopener noreferrer">
+									Hacker Pack
+								</a>
+							</DropdownMenuItem>
+						</>
+					)}
+
+					{["admin", "super_admin", "volunteer"].includes(user.role) && (
+						<>
+							<DropdownMenuSeparator className="bg-[#538FDD]/25" />
+							<DropdownMenuItem asChild className="cursor-pointer font-semibold text-[#538FDD]">
+								<Link href="/admin">Admin</Link>
+							</DropdownMenuItem>
+						</>
+					)}
+
+					<MobileNavBarLinks />
+
+					<DropdownMenuSeparator className="bg-[#538FDD]/25" />
+					<DropdownMenuItem asChild className="cursor-pointer">
+						<Link href="/bug-report">Report a Bug</Link>
+					</DropdownMenuItem>
+					<DropdownMenuItem asChild className="cursor-pointer">
+						<Link href="/settings">Settings</Link>
+					</DropdownMenuItem>
+				</DropdownMenuGroup>
+				<DropdownMenuSeparator className="bg-[#538FDD]/25" />
+				<SignOutButton signOutCallback={clientLogOut}>
+					<DropdownMenuItem className="cursor-pointer text-red-600 hover:!bg-destructive hover:text-white">
+						Sign out
+					</DropdownMenuItem>
+				</SignOutButton>
+			</DropdownMenuContent>
+		</DropdownMenu>
+	);
 }

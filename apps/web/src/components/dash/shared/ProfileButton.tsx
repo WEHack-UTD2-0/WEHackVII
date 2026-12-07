@@ -38,7 +38,7 @@ export default async function ProfileButton() {
 				</DropdownMenuTrigger>
 
 				<DropdownMenuContent
-					className="mt-2 w-44 border-[1.5px] border-[#538FDD] bg-[#FFFDF7] text-[#00072D] shadow-[3px_3px_0px_#538FDD] sm:w-48 lg:w-52"
+					className="mt-2 w-44 border-[1.5px] border-[#538FDD] !bg-[#00072D] !text-[#C5D9EB] shadow-[3px_3px_0px_#538FDD] sm:w-48 lg:w-52"
 					align="end"
 					forceMount
 				>
@@ -81,7 +81,7 @@ export default async function ProfileButton() {
 					</Button>
 				</DropdownMenuTrigger>
 				<DropdownMenuContent
-					className="mt-2 w-48 border-[1.5px] border-[#538FDD] bg-[#FFFDF7] text-[#00072D] shadow-[3px_3px_0px_#538FDD] sm:w-52"
+					className="mt-2 w-48 border-[1.5px] border-[#538FDD] !bg-[#00072D] !text-[#C5D9EB] shadow-[3px_3px_0px_#538FDD] sm:w-52"
 					align="end"
 					forceMount
 				>
@@ -97,7 +97,7 @@ export default async function ProfileButton() {
 					</DropdownMenuGroup>
 					<DropdownMenuSeparator className="bg-[#538FDD]/25" />
 					<SignOutButton signOutCallback={clientLogOut}>
-						<DropdownMenuItem className="cursor-pointer text-red-600 hover:!bg-destructive hover:text-white">
+						<DropdownMenuItem className="cursor-pointer text-red-400 hover:!bg-destructive hover:text-white">
 							Sign out
 						</DropdownMenuItem>
 					</SignOutButton>
@@ -124,13 +124,13 @@ export default async function ProfileButton() {
 				</Button>
 			</DropdownMenuTrigger>
 			<DropdownMenuContent
-				className="mt-2 w-48 border-[1.5px] border-[#538FDD] bg-[#FFFDF7] text-[#00072D] shadow-[3px_3px_0px_#538FDD] sm:w-52"
+				className="mt-2 w-48 border-[1.5px] border-[#538FDD] !bg-[#00072D] !text-[#C5D9EB] shadow-[3px_3px_0px_#538FDD] sm:w-52"
 				align="end"
 				forceMount
 			>
 				<DropdownMenuLabel className="break-words font-normal">
 					<div className="flex flex-col space-y-1">
-						<p className="text-base font-bold leading-none text-[#00072D]">{`${user.firstName} ${user.lastName}`}</p>
+						<p className="text-base font-bold leading-none text-white">{`${user.firstName} ${user.lastName}`}</p>
 						<p className="text-xs font-medium leading-none text-[#538FDD]">
 							@{user.hackerTag}
 						</p>
@@ -191,7 +191,7 @@ export default async function ProfileButton() {
 				</DropdownMenuGroup>
 				<DropdownMenuSeparator className="bg-[#538FDD]/25" />
 				<SignOutButton signOutCallback={clientLogOut}>
-					<DropdownMenuItem className="cursor-pointer text-red-600 hover:!bg-destructive hover:text-white">
+					<DropdownMenuItem className="cursor-pointer text-red-400 hover:!bg-destructive hover:text-white">
 						Sign out
 					</DropdownMenuItem>
 				</SignOutButton>

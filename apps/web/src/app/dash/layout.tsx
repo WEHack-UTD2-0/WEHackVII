@@ -1,6 +1,6 @@
 import c from "config";
 import Image from "next/image";
-
+import { unstable_noStore as noStore } from "next/cache";
 import { currentUser } from "@clerk/nextjs";
 import Link from "next/link";
 import { Button } from "@/components/shadcn/ui/button";
@@ -12,19 +12,31 @@ import ClientToast from "@/components/shared/ClientToast";
 import { TRPCReactProvider } from "@/trpc/react";
 import { getUser } from "db/functions";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 interface DashLayoutProps {
 	children: React.ReactNode;
 }
 
 export default async function DashLayout({ children }: DashLayoutProps) {
+	noStore();
 	const clerkUser = await currentUser();
 
-	if (!clerkUser || (await getUser(clerkUser.id)) == undefined) {
-		return redirect("/register");
+	if (!clerkUser) {
+		return redirect("/sign-in");
 	}
 
-	const user = await getUser(clerkUser.id);
-	if (!user) return redirect("/register");
+	let user = undefined;
+	try {
+		user = await getUser(clerkUser.id);
+	} catch (error) {
+		console.error("DashLayout getUser error:", error);
+	}
+
+	if (!user) {
+		return redirect("/register");
+	}
 
 	if (
 		(c.featureFlags.core.requireUsersApproval as boolean) === true &&
@@ -34,11 +46,13 @@ export default async function DashLayout({ children }: DashLayoutProps) {
 		return redirect("/i/approval");
 	}
 
+	const dashPaths = Object.entries(c.dashPaths?.dash ?? {});
+
 	return (
 		<>
 			<TRPCReactProvider>
 				<ClientToast />
-				<div className="grid h-16 w-full grid-cols-2 bg-nav px-5">
+				<div className="grid h-16 w-full grid-cols-2 border-b border-[#538FDD]/30 bg-[#00072D] px-5 text-[#C5D9EB]">
 					<div className="flex items-center gap-x-4">
 						<Link href="/">
 							<Image
@@ -49,14 +63,16 @@ export default async function DashLayout({ children }: DashLayoutProps) {
 							/>
 						</Link>
 
-						<div className="h-[45%] w-[2px] rotate-[25deg] bg-muted-foreground" />
-						<h2 className="font-bold tracking-wide">Dashboard</h2>
+						<div className="h-[45%] w-[2px] rotate-[25deg] bg-[#538FDD]" />
+						<h2 className="font-bold tracking-wide text-[#EFB5D5]">
+							Dashboard
+						</h2>
 					</div>
 					<div className="hidden items-center justify-end gap-x-4 md:flex">
 						<Link href={"/"}>
 							<Button
 								variant={"outline"}
-								className="bg-nav hover:bg-[#D09C51]"
+								className="border-[#538FDD] bg-[#00072D] text-[#C5D9EB] hover:bg-[#EFB5D5] hover:text-[#00072D]"
 							>
 								Home
 							</Button>
@@ -64,7 +80,7 @@ export default async function DashLayout({ children }: DashLayoutProps) {
 						<Link href={c.links.guide} target="_blank">
 							<Button
 								variant={"outline"}
-								className="bg-nav hover:bg-[#D09C51]"
+								className="border-[#538FDD] bg-[#00072D] text-[#C5D9EB] hover:bg-[#EFB5D5] hover:text-[#00072D]"
 							>
 								Hacker Pack
 							</Button>
@@ -72,7 +88,7 @@ export default async function DashLayout({ children }: DashLayoutProps) {
 						<Link href={c.links.discord} target="_blank">
 							<Button
 								variant={"outline"}
-								className="bg-nav hover:bg-[#D09C51]"
+								className="border-[#538FDD] bg-[#00072D] text-[#C5D9EB] hover:bg-[#EFB5D5] hover:text-[#00072D]"
 							>
 								Discord
 							</Button>
@@ -83,11 +99,13 @@ export default async function DashLayout({ children }: DashLayoutProps) {
 						<ProfileButton />
 					</div>
 				</div>
-				<div className="flex h-12 w-full border-b border-b-border bg-nav px-5">
-					{Object.entries(c.dashPaths.dash).map(([name, path]) => (
-						<DashNavItem key={name} name={name} path={path} />
-					))}
-				</div>
+				{dashPaths.length > 0 && (
+					<div className="flex h-12 w-full border-b border-[#538FDD]/30 bg-[#00072D] px-5 text-[#C5D9EB]">
+						{dashPaths.map(([name, path]) => (
+							<DashNavItem key={name} name={name} path={path} />
+						))}
+					</div>
+				)}
 				{children}
 			</TRPCReactProvider>
 		</>

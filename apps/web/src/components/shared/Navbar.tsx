@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import c from "config";
+import { unstable_noStore as noStore } from "next/cache";
 import { Button } from "../shadcn/ui/button";
 import ProfileButton from "./ProfileButton";
 import { currentUser } from "@clerk/nextjs";
@@ -17,14 +18,10 @@ const NAV_LINKS = [
 	{ name: "Sponsors", href: "/#Sponsor" },
 	{ name: "FAQ", href: "/#FAQ" },
 	{ name: "MLH Conduct", href: "http://hackp.ac/coc", external: true },
-	// {
-	//     name: "Hackerpack",
-	//     href: "https://app.notion.com/p/WEHack-2027-Hacker-Guide-4220c607311280c08f47c950299935ef?source=copy_link",
-	//     external: true,
-	// },
 ];
 
 export default async function Navbar({ className }: NavbarProps) {
+	noStore();
 	const user = await currentUser();
 	let dbUser = undefined;
 
@@ -53,7 +50,7 @@ export default async function Navbar({ className }: NavbarProps) {
 						className,
 					)}
 				>
-					{/* Logo (2x Bigger while keeping bar slim) */}
+					{/* Logo */}
 					<div className="flex items-center justify-start">
 						<a
 							href="/"
@@ -71,7 +68,7 @@ export default async function Navbar({ className }: NavbarProps) {
 						</a>
 					</div>
 
-					{/* Navigation Links, Button, and Hamburger Menu scooted left */}
+					{/* Navigation Links, Button, and Hamburger Menu */}
 					<div className="flex items-center justify-end gap-x-2.5 pr-1 sm:gap-x-3.5 md:pr-2 lg:gap-x-5">
 						<div className="hidden items-center justify-end gap-x-4 md:flex xl:gap-x-6">
 							<NavBarLinksGrouper />

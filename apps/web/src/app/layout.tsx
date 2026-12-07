@@ -12,6 +12,7 @@ import {
 import type { Metadata } from "next";
 
 export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 const dela_gothic = Dela_Gothic_One({
 	subsets: ["latin"],
@@ -66,8 +67,9 @@ export default function RootLayout({
 					<Script
 						async
 						src="https://www.googletagmanager.com/gtag/js?id=G-R5CQZPXHFV"
-					></Script>
-					<Script id="google analytics tag">
+						strategy="afterInteractive"
+					/>
+					<Script id="google-analytics-tag" strategy="afterInteractive">
 						{`
 						window.dataLayer = window.dataLayer || [];
 						function gtag(){dataLayer.push(arguments);}

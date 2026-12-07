@@ -50,7 +50,7 @@ function getCountdownDigits(nowMs: number) {
     h1: Math.floor(hours / 10),
     h2: hours % 10,
     m1: Math.floor(mins / 10),
-    m2: mins % 60,
+    m2: mins % 10,
   };
 }
 
@@ -130,6 +130,7 @@ export default function WEMartScrollExperience({
 
     const updateFrame = () => {
       ticking = false;
+      rafId = null;
       if (
         !entryRunwayRef.current ||
         !contentWrapperRef.current ||

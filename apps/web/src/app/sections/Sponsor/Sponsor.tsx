@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from 'next/link';
 import { Dela_Gothic_One } from 'next/font/google';
 // @ts-ignore -- CSS side-effect imports are handled by the framework bundler.
 import './Sponsor.css';
@@ -166,15 +167,13 @@ const Sponsor: React.FC = () => {
         <div className='Sponsor-container w-full h-auto flex flex-col items-center p-6 py-20' id="Sponsor">
             {/* Big Register Now CTA Button above Sponsors */}
             <div className="mb-14 flex flex-col items-center justify-center">
-                <a
-                    href="https://events.mlh.com/events/14391-wehack-2027"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                <Link
+                    href="/register"
                     className="inline-flex items-center justify-center gap-3 rounded-full border-[3px] border-[#142952] bg-[#538FDD] px-10 py-5 font-sans text-xl font-extrabold uppercase tracking-wider text-[#FFFDF7] shadow-[0_6px_0_#142952] transition-all duration-150 hover:-translate-y-1 hover:bg-[#EFB5D5] hover:text-[#142952] active:translate-y-0.5 sm:px-14 sm:py-6 sm:text-2xl md:text-3xl"
                 >
                     <span>Register Now</span>
                     <span aria-hidden="true">→</span>
-                </a>
+                </Link>
             </div>
 
             {/* Aisle Sign matching Freezer, Magazines, Livestream, and FAQ in #E4DFAA */}

@@ -186,6 +186,7 @@ export default function RegisterForm({ defaultEmail }: RegisterFormProps) {
 					alert(
 						"Registration successfully created! Redirecting to the dashboard.",
 					);
+					router.refresh();
 					router.push("/dash");
 					return;
 				}

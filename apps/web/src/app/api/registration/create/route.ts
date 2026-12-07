@@ -1,5 +1,6 @@
 import { currentUser, clerkClient } from "@clerk/nextjs";
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { db } from "db";
 import { sql } from "db/drizzle";
 import { userCommonData, userHackerData } from "db/schema";
@@ -72,17 +73,6 @@ export async function POST(req: Request) {
 		});
 	}
 
-	// added: check resume url
-	// resume is given a default value
-	// only do resume upload when there's a successful database
-	// if(!body.uploadedFile) {
-	// 	return NextResponse.json({
-	// 		success: false,
-	// 		message:
-	// 			"You must upload a resume.",
-	// 	});
-	// }
-
 	try {
 		const webSocketDb = getWebSocketDb();
 		await webSocketDb.transaction(async (tx) => {
@@ -114,7 +104,6 @@ export async function POST(req: Request) {
 				clerkID: user.id,
 				university: body.university,
 				major: body.major,
-				// schoolID: body.schoolID,
 				levelOfStudy: body.levelOfStudy,
 				hackathonsAttended: body.hackathonsAttended,
 				softwareExperience: body.softwareBuildingExperience,
@@ -129,7 +118,7 @@ export async function POST(req: Request) {
 				isEmailable: body.isEmailable,
 				questionOne: body.questionOne,
 				questionTwo: body.questionTwo,
-				questionThree: body.questionThree 
+				questionThree: body.questionThree,
 			});
 		});
 	} catch (e) {
@@ -141,10 +130,7 @@ export async function POST(req: Request) {
 		});
 	}
 
-	// sendEmail({
-	// 	to: body.email,
-	// 	subject: `You are now registered for ${c.hackathonName} ${c.itteration}!`,
-	// });
+	revalidatePath("/", "layout");
 
 	return NextResponse.json({
 		success: true,

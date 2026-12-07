@@ -38,6 +38,7 @@ export default async function ProfileButton() {
 				</DropdownMenuTrigger>
 
 				<DropdownMenuContent
+					style={{ backgroundColor: "#00072D", color: "#C5D9EB" }}
 					className="mt-2 w-44 border-[1.5px] border-[#538FDD] !bg-[#00072D] !text-[#C5D9EB] shadow-[3px_3px_0px_#538FDD] sm:w-48 lg:w-52"
 					align="end"
 					forceMount
@@ -81,6 +82,7 @@ export default async function ProfileButton() {
 					</Button>
 				</DropdownMenuTrigger>
 				<DropdownMenuContent
+					style={{ backgroundColor: "#00072D", color: "#C5D9EB" }}
 					className="mt-2 w-48 border-[1.5px] border-[#538FDD] !bg-[#00072D] !text-[#C5D9EB] shadow-[3px_3px_0px_#538FDD] sm:w-52"
 					align="end"
 					forceMount
@@ -124,14 +126,23 @@ export default async function ProfileButton() {
 				</Button>
 			</DropdownMenuTrigger>
 			<DropdownMenuContent
+				style={{ backgroundColor: "#00072D", color: "#C5D9EB" }}
 				className="mt-2 w-48 border-[1.5px] border-[#538FDD] !bg-[#00072D] !text-[#C5D9EB] shadow-[3px_3px_0px_#538FDD] sm:w-52"
 				align="end"
 				forceMount
 			>
 				<DropdownMenuLabel className="break-words font-normal">
 					<div className="flex flex-col space-y-1">
-						<p className="text-base font-bold leading-none text-white">{`${user.firstName} ${user.lastName}`}</p>
-						<p className="text-xs font-medium leading-none text-[#538FDD]">
+						<p
+							style={{ color: "#EFB5D5" }}
+							className="text-base font-bold leading-none !text-[#EFB5D5]"
+						>
+							{`${user.firstName} ${user.lastName}`}
+						</p>
+						<p
+							style={{ color: "#538FDD" }}
+							className="text-xs font-medium leading-none !text-[#538FDD]"
+						>
 							@{user.hackerTag}
 						</p>
 					</div>
@@ -173,7 +184,11 @@ export default async function ProfileButton() {
 					{["admin", "super_admin", "volunteer"].includes(user.role) && (
 						<>
 							<DropdownMenuSeparator className="bg-[#538FDD]/25" />
-							<DropdownMenuItem asChild className="cursor-pointer font-semibold text-[#538FDD]">
+							<DropdownMenuItem
+								asChild
+								style={{ color: "#538FDD" }}
+								className="cursor-pointer font-semibold !text-[#538FDD]"
+							>
 								<Link href="/admin">Admin</Link>
 							</DropdownMenuItem>
 						</>

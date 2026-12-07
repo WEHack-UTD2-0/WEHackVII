@@ -16,8 +16,8 @@ import {
 import { Button } from "@/components/shadcn/ui/button";
 import { auth, SignOutButton } from "@clerk/nextjs";
 import Link from "next/link";
-import DefaultDropdownTrigger from "../dash/shared/DefaultDropDownTrigger";
-import MobileNavBarLinks from "./MobileNavBarLinks";
+import DefaultDropdownTrigger from "@/components/dash/shared/DefaultDropDownTrigger";
+import MobileNavBarLinks from "@/components/shared/MobileNavBarLinks";
 import { getUser } from "db/functions";
 import { clientLogOut } from "@/lib/utils/server/user";
 

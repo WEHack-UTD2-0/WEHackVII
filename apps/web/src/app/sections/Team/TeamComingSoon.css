@@ -7,7 +7,7 @@
    .tcs-section {
     height: 260vh; /* shorter scroll than the full team section */
   }
-
+  
   .tcs-section .tm-title {
     font-family: var(--font-dela-gothic-one), "Dela Gothic One", sans-serif !important;
     font-weight: 400 !important;
@@ -181,16 +181,73 @@
   /* ---------- small screens ---------- */
   @media (max-width: 767px) {
     .tcs-section {
-        height: 210vh;
+      height: 200vh;
     }
+  
     .tcs-section .tm-sticky {
-        height: 100dvh;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: 4.5rem;
+      padding-bottom: 1rem;
+      gap: 10px;
+      overflow: hidden;
     }
-    .tcs-soon { align-items: center; gap: 10px; }
-    .tcs-note { font-size: 14px; text-align: center; max-width: 30ch; }
-    .tcs-section .tm-basket { top: calc(10dvh + 270px); }
-    .tcs-bubble { font-size: 22px; max-width: 300px; }
-}
+  
+    .tcs-section .tm-copy {
+      position: relative;
+      left: auto;
+      right: auto;
+      top: auto;
+      transform: none;
+      width: 100%;
+      max-width: 340px;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      z-index: 60;
+    }
+  
+    .tcs-section .tm-title {
+      text-align: center;
+      font-size: clamp(32px, 8vw, 44px) !important;
+    }
+  
+    .tcs-soon {
+      align-items: center;
+      gap: 8px;
+    }
+  
+    .tcs-note {
+      font-size: 13px;
+      line-height: 1.38;
+      text-align: center;
+      max-width: 30ch;
+    }
+  
+    /* Pull the scaled 953px basket box right up under the text with zero dead space */
+    .tcs-section .tm-basket {
+      position: relative;
+      left: auto;
+      right: auto;
+      top: auto;
+      bottom: auto;
+      flex-shrink: 0;
+      margin-top: calc((953px * (var(--bs, 0.45) - 1)) / 2 + 6px);
+      margin-bottom: calc((953px * (var(--bs, 0.45) - 1)) / 2);
+      transform: rotate(3deg) scale(var(--bs, 0.45));
+      transform-origin: 50% 50%;
+      overflow: hidden;
+    }
+  
+    .tcs-bubble {
+      font-size: 13px;
+      max-width: 150px;
+      padding: 6px 10px;
+    }
+  }
   
   /* ---------- animations ---------- */
   @keyframes tcs-bob {
@@ -211,4 +268,3 @@
     .tcs-mascot, .tcs-pill-dot, .tcs-dots i { animation: none; }
     .tcs-mascot img, .tcs-bubble { transition: none; }
   }
-
